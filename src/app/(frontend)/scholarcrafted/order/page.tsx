@@ -551,7 +551,7 @@ function OrderPageContent() {
 
                       {/* Optional Call Checkbox */}
                       <Checkbox
-                        label="I would also like to schedule an introductory 15-minute scoping call with Dr. Micah Dobson"
+                        label="I would also like to schedule an introductory 15-minute scoping call"
                         checked={wantCall}
                         onChange={(e) => setWantCall(e.currentTarget.checked)}
                         styles={{ label: { fontSize: rem(13), color: active.primary } }}

@@ -136,7 +136,7 @@ const faqs = [
   },
   {
     q: 'How does the 15-minute debrief call work?',
-    a: 'Once your diagnostic report is delivered to your email, you will receive an invitation link to schedule an optional 15-minute consultation with Dr. Micah Dobson. On the call, we walk through the top structural or citation vulnerabilities surfaced in your report and answer your specific submission questions.',
+    a: 'Once your diagnostic report is delivered to your email, you will receive an invitation link to schedule an optional 15-minute consultation with our editorial team. On the call, we walk through the top structural or citation vulnerabilities surfaced in your report and answer your specific submission questions.',
   },
   {
     q: 'Will my manuscript be kept confidential?',

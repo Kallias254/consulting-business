@@ -59,7 +59,7 @@ function ConsultationPageContent() {
                 fontFamily: 'var(--font-serif)',
               }}
             >
-              Schedule a Consultation with Dr. Micah Dobson
+              Schedule a Scoping Consultation
             </Title>
             <Text size="md" c="dimmed" lh={1.7} style={{ maxWidth: '58ch' }}>
               A focused 20-minute session. Dr. Dobson reviews your project details beforehand and comes prepared — this is a working conversation, not a discovery call.

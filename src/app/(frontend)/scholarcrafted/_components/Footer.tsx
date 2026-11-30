@@ -165,7 +165,7 @@ export function Footer({ bg }: { bg?: string }) {
                 style={{ textDecoration: 'none', color: 'inherit' }}
               >
                 <Text size="sm" className="footer-link">
-                  Schedule Call with Dr. Micah Dobson
+                  Book a Scoping Call
                 </Text>
               </a>
               <Link href="/faq" style={{ textDecoration: 'none', color: 'inherit' }}>
