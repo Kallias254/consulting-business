@@ -74,7 +74,7 @@ export function Navbar() {
       {/* Main Navbar */}
       <Box
         component="nav"
-        py={rem(14)}
+        py={rem(22)}
         style={{
           backgroundColor: active.accent,
           backdropFilter: 'blur(12px)',
@@ -85,7 +85,7 @@ export function Navbar() {
         <Container size={1340}>
           <Group justify="space-between" align="center" wrap="nowrap">
             <Link href="/" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center' }}>
-              <Logo height={34} boxColor="#ffffff" textColor="#ffffff" />
+              <Logo height={38} boxColor="#ffffff" textColor="#ffffff" />
             </Link>
 
             {/* Desktop nav */}
@@ -248,7 +248,7 @@ export function Navbar() {
         >
           {/* Drawer header — exact match to main orange navbar */}
           <Box
-            py={rem(14)}
+            py={rem(22)}
             style={{
               backgroundColor: active.accent,
               flexShrink: 0,
@@ -257,7 +257,7 @@ export function Navbar() {
             <Container size={1340}>
               <Group justify="space-between" align="center" wrap="nowrap">
                 <Link href="/" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center' }} onClick={close}>
-                  <Logo height={34} boxColor="#ffffff" textColor="#ffffff" />
+                  <Logo height={38} boxColor="#ffffff" textColor="#ffffff" />
                 </Link>
                 <Box
                   onClick={close}
