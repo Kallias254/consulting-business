@@ -209,7 +209,7 @@ export default function GrantFellowshipProductionPage() {
               </Title>
             </Box>
 
-            <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing={rem(20)}>
+            <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={rem(24)}>
               {[
                 {
                   icon: <IconFileText size={22} color={active.accent} />,
@@ -217,14 +217,9 @@ export default function GrantFellowshipProductionPage() {
                   desc: 'Precision formatting across NSF, NIH, NEH, Fulbright, and foundation templates without layout breaks.',
                 },
                 {
-                  icon: <IconScale size={22} color={active.accent} />,
-                  title: 'Strict Authorship Ethics',
-                  desc: 'Your hypotheses, data, and intellectual claims remain 100% yours under COPE and federal standards.',
-                },
-                {
                   icon: <IconShieldCheck size={22} color={active.accent} />,
-                  title: 'Enforceable NDA',
-                  desc: 'Unpublished preliminary findings and grant concepts remain protected under strict non-disclosure.',
+                  title: 'Authorship Ethics & NDA',
+                  desc: 'Your hypotheses, data, and unpublished grant concepts remain 100% yours under COPE standards and strict non-disclosure.',
                 },
                 {
                   icon: <IconRefresh size={22} color={active.accent} />,

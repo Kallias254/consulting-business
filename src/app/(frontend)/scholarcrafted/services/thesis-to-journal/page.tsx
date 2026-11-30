@@ -221,7 +221,7 @@ export default function ThesisToJournalPage() {
               </Title>
             </Box>
 
-            <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing={rem(20)}>
+            <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={rem(24)}>
               {[
                 {
                   icon: <IconFileText size={22} color={active.accent} />,
@@ -237,11 +237,6 @@ export default function ThesisToJournalPage() {
                   icon: <IconRefresh size={22} color={active.accent} />,
                   title: '365-Day Reviewer Coverage',
                   desc: 'When your journal reviewers or committee issue revision memos, secondary passes are included at zero extra charge.',
-                },
-                {
-                  icon: <IconCertificate size={22} color={active.accent} />,
-                  title: 'Compliance Certificate',
-                  desc: 'Official documentation certifying style manual conformity and submission readiness.',
                 },
               ].map((feat, i) => (
                 <EditorialReveal key={i} delay={i * 60}>

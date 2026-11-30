@@ -323,7 +323,7 @@ export default function AboutPage() {
 
       {/* Institutional & Publisher Standards */}
       <Box component="section" py={SECTION_SPACING} bg={active.background}>
-        <Container size={READING_WIDTH} px={{ base: 'md', sm: 'xl' }}>
+        <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
           <Stack gap="xl">
             <Box style={{ textAlign: 'center' }}>
               <Text

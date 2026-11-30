@@ -199,7 +199,7 @@ export default function MonographArchitecturePage() {
               </Title>
             </Box>
 
-            <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing={rem(20)}>
+            <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={rem(24)}>
               {[
                 {
                   icon: <IconBook2 size={22} color={active.accent} />,
@@ -212,14 +212,9 @@ export default function MonographArchitecturePage() {
                   desc: 'Formatted to Routledge, Cognella, Oxford, and Cambridge prospectus guidelines—from pitch to competitor matrix.',
                 },
                 {
-                  icon: <IconShieldCheck size={22} color={active.accent} />,
-                  title: 'Strict Non-Disclosure',
-                  desc: 'Unpublished book manuscripts and primary archival findings are secured under binding legal NDAs.',
-                },
-                {
                   icon: <IconRefresh size={22} color={active.accent} />,
-                  title: '365-Day Press Coverage',
-                  desc: 'Secondary revision passes included when press peer reviewers or acquisition editors issue revision memos.',
+                  title: '365-Day Coverage & NDA',
+                  desc: 'Unpublished manuscripts remain protected under strict NDA, with secondary revision passes included when press editors issue memos.',
                 },
               ].map((feat, i) => (
                 <EditorialReveal key={i} delay={i * 60}>
