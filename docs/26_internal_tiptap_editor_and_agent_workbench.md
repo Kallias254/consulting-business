@@ -1,5 +1,11 @@
 # 26: Internal TipTap Editor & Multi-Agent Workbench Specification
 
+> [!NOTE]
+> **Architecture Decision Update (Nov 30, 2026 — Parked for Post-Jan 15 Build):**  
+> Replace TipTap with **SuperDoc (`superdoc.dev`)** as the frontend editor layer. Both use ProseMirror under the hood, but SuperDoc provides **native `.docx` rendering, built-in Word Track Changes (Accept/Reject), margin comments, and a complete Word-style UI** out of the box (AGPL-3.0 self-hostable for our internal agency workbench), while our multi-agent harness runs in the backend and feeds tracked suggestions/comments directly into the `.docx`.
+> - **Backend Agent Layer:** `superdoc-sdk` (Python) or `@superdoc/sdk` (Node.js) + **SuperDoc MCP** for headless `.docx` reading, tracked-edit insertion, and saving without mounting browser UI.
+> - **Human Review UI:** Browser `superdoc` Editor mounted in Next.js `/admin` so editors review and Accept/Reject agent-generated tracked changes.
+
 ## 1. Executive Summary & Strategic Positioning
 
 This specification defines the internal editorial workbench for **ScholarCrafted**, expanding upon **Doc 25 (Scholarly Research Architecture & AI De-Fusing Methodology)**.
