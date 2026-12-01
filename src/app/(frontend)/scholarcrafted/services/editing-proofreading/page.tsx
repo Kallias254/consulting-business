@@ -228,7 +228,7 @@ const editingTiers: EditingTier[] = [
       },
       {
         title: '04 · Executive Managing Editor Priority Support',
-        desc: 'Direct priority oversight by Dr. Micah Dobson and the senior editorial team with fast-tracked turnaround and unlimited re-editing passes across multiple journal targets.',
+        desc: 'Direct priority oversight by our Managing Director and senior faculty editorial team with fast-tracked turnaround and unlimited re-editing passes across multiple journal targets.',
       },
     ],
   },
@@ -354,7 +354,7 @@ const comparisonMatrix = [
   { feature: 'Scientific Completeness & Peer Review Assessment', advanced: false, premium: false, scientific: true },
   { feature: 'Reviewer Response Matrix & Rebuttal letter check (R&R)', advanced: false, premium: false, scientific: true },
   { feature: 'Complimentary Re-editing Guarantee', advanced: '1 round (30 days)', premium: 'Unlimited (365 days)', scientific: 'Unlimited (365 days)' },
-  { feature: 'Direct Zoom consultation with Dr. Micah Dobson', advanced: 'Optional', premium: 'Included (20 min)', scientific: 'Included (45 min)' },
+  { feature: 'Direct Zoom consultation with our editorial desk', advanced: 'Optional', premium: 'Included (20 min)', scientific: 'Included (45 min)' },
 ]
 
 // ─── FAQS ───────────────────────────────────────────────────────────────────
@@ -466,7 +466,7 @@ function EditingServicesContent() {
             </Box>
 
             <Text size="lg" c="dimmed" lh={1.75} style={{ fontSize: rem(18), maxWidth: '64ch' }}>
-              Whether you need rapid line-by-line grammar polish or substantive structural overhaul with 365 days of free re-editing &mdash; every manuscript is paired with a doctoral specialist in your discipline and overseen personally by Dr. Micah Dobson.
+              Whether you need rapid line-by-line grammar polish or substantive structural overhaul with 365 days of free re-editing, every manuscript is paired with a doctoral specialist in your discipline and overseen by our senior editorial desk.
             </Text>
 
             {/* Quick Guarantees Bar */}

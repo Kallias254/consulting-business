@@ -57,7 +57,7 @@ const trackAFaqs = [
   },
   {
     q: 'How does your milestone pricing work?',
-    a: 'Rather than charging unpredictable micro-fees by word count, we deliver a single integrated milestone proposal tailored to your manuscript. Engagements are structured with a 50% deposit upon project initiation and 50% upon final delivery of submission-ready files. Within 24 hours of receiving your project brief, Dr. Micah Dobson personally assesses your draft and delivers an itemized milestone roadmap with guaranteed delivery dates.',
+    a: 'Rather than charging unpredictable micro-fees by word count, we deliver a single integrated milestone proposal tailored to your manuscript. Engagements are structured with a 50% deposit upon project initiation and 50% upon final delivery of submission-ready files. Within 24 hours of receiving your project brief, our senior editorial desk assesses your draft and delivers an itemized milestone roadmap with guaranteed delivery dates.',
   },
 ]
 

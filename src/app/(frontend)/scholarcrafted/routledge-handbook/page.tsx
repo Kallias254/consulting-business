@@ -25,9 +25,9 @@ import { SECTION_SPACING, INNER_WIDTH, READING_WIDTH } from '@/layout'
 
 // --- MOCK DATA ---
 const editorBio = {
-  name: "Dr. Micah [Last Name]",
+  name: "Dr. [Volume Editor]",
   role: "Editor-in-Chief",
-  institution: "NC State / JCSU",
+  institution: "Editorial Board Representative",
   image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400",
   message: "We are curating a definitive, 200,000-word volume on the intersection of Hip Hop and Sport. With 11 chapters already secured from leading scholars, we are now opening 7 highly specific vacancies to ensure comprehensive, global representation. We invite rigorous, methodological proposals that address these remaining conceptual gaps."
 }

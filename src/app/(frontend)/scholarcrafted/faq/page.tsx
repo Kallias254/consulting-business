@@ -26,7 +26,7 @@ import { IconArrowRight, IconShieldCheck, IconFileCheck } from '@tabler/icons-re
 const editingFaqs = [
   {
     q: 'How does your faculty-led scoping and editorial process work?',
-    a: `We reject opaque, commodity per-word checkout carts. Academic scholarship requires tailored intellectual engagement. When you submit your manuscript through our Project Scoping portal, Dr. Micah Dobson and our faculty review your draft, target journal or university press guidelines, and committee feedback. Within 24 hours, you receive a transparent milestone proposal outlining the exact editorial roadmap, timeline, and fixed fee. Engagements operate on clear 50/50 milestone terms (50% retainer deposit, 50% upon completed milestone delivery).`,
+    a: `We reject opaque, commodity per-word checkout carts. Academic scholarship requires tailored intellectual engagement. When you submit your manuscript through our Project Scoping portal, our Managing Director and a discipline-matched doctoral specialist review your draft, target journal or university press guidelines, and committee feedback. Within 24 hours, you receive a transparent milestone proposal outlining the exact editorial roadmap, timeline, and fixed fee. Engagements operate on clear 50/50 milestone terms (50% retainer deposit, 50% upon completed milestone delivery).`,
   },
   {
     q: 'What are your primary publication pathways?',
@@ -110,7 +110,7 @@ const logisticsFaqs = [
   },
   {
     q: 'What happens after I submit my manuscript?',
-    a: `Within 24 hours of submission, Dr. Micah Dobson or an assigned doctoral specialist reviews your draft, notes, and target publication guidelines. We issue a formal Project Scope with itemized deliverables, timeline, and fixed fee. You also have the option to schedule a complimentary 15-minute scoping call to review the plan before committing. Once approved and deposit is received, editorial execution begins immediately.`,
+    a: `Within 24 hours of submission, our senior editorial desk and an assigned doctoral specialist review your draft, notes, and target publication guidelines. We issue a formal Project Scope with itemized deliverables, timeline, and fixed fee. You also have the option to schedule a complimentary 15-minute scoping call to review the plan before committing. Once approved and deposit is received, editorial execution begins immediately.`,
   },
   {
     q: 'Do you offer follow-up support if reviewers or committees request further adjustments?',

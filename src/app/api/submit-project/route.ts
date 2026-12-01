@@ -143,9 +143,9 @@ export async function POST(req: NextRequest) {
     // ── 2. Confirm to client ───────────────────────────────────────────────────
     if (email) {
       const clientConfirmation = await resend.emails.send({
-        from: 'Dr. Micah Dobson · ScholarCrafted <contact@scholarcrafted.com>',
+        from: 'ScholarCrafted Editorial Desk <contact@scholarcrafted.com>',
         to: email,
-        subject: `Brief received — ${intent === 'start' ? 'invoice incoming' : 'quote incoming'} · ScholarCrafted`,
+        subject: `Brief received: ${intent === 'start' ? 'invoice incoming' : 'quote incoming'} · ScholarCrafted`,
         html: `
           <div style="font-family: Georgia, serif; max-width: 580px; margin: 0 auto; color: #1a1a1a;">
             <div style="border-top: 3px solid #E65C38; padding-top: 32px; margin-bottom: 32px;">
@@ -153,8 +153,8 @@ export async function POST(req: NextRequest) {
               <h1 style="font-size: 26px; line-height: 1.2; margin: 0 0 16px;">Brief received, ${firstName}.</h1>
               <p style="font-size: 16px; line-height: 1.7; color: #444; margin: 0;">
                 ${intent === 'start'
-                  ? `I've reviewed your project brief for <strong>${serviceLabel}</strong> and will send your 50% deposit invoice within the next 24 hours. Work commences upon receipt of payment.`
-                  : `I've received your project brief for <strong>${serviceLabel}</strong> and will send a scoped quote within the next 24 hours.`}
+                  ? `We have received your project brief for <strong>${serviceLabel}</strong> and our editorial desk will send your 50% deposit invoice within the next 24 hours. Work commences upon receipt of payment.`
+                  : `We have received your project brief for <strong>${serviceLabel}</strong> and our editorial desk will send a scoped quote within the next 24 hours.`}
               </p>
             </div>
 
@@ -166,12 +166,12 @@ export async function POST(req: NextRequest) {
             </div>
 
             <p style="font-size: 15px; line-height: 1.7; color: #444; margin: 0 0 24px;">
-              If you have any additional files or context, simply reply to this email. All manuscripts are handled under strict NDA and reviewed personally.
+              If you have any additional files or context, simply reply to this email. All manuscripts are handled under strict NDA and reviewed by our doctoral editorial team.
             </p>
 
             <p style="font-size: 15px; line-height: 1.7; color: #444; margin: 0 0 32px;">
-              — Dr. Micah Dobson<br>
-              <span style="color: #999; font-size: 13px;">ScholarCrafted · Faculty-Led Manuscript Production</span>
+              ScholarCrafted Editorial Desk<br>
+              <span style="color: #999; font-size: 13px;">Faculty-Directed Manuscript Production</span>
             </p>
 
             <div style="border-top: 1px solid #eee; padding-top: 20px;">

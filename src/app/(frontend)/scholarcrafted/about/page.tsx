@@ -25,20 +25,20 @@ import { SECTION_SPACING, INNER_WIDTH, READING_WIDTH } from '@/layout'
 
 const leadership = [
   {
-    initials: 'MD',
-    name: 'Dr. Micah J. Dobson, Ph.D.',
-    role: 'Principal Academic Advisor & Faculty Lead',
-    affiliations: 'Assistant Professor, Johnson C. Smith University · Lecturer, NC State University',
-    image: '/images/drmicah.png',
-    bio: 'Published Routledge textbook author, co-editor of The Routledge Handbook of Hip Hop and Sport, Culture, and Activism, Cognella textbook author, and UNCF Henry C. McBay Faculty Research Fellow. Dr. Dobson sets the scholarly standards, publisher acquisition alignment, and peer-review expectations across every engagement.',
-  },
-  {
     initials: 'JM',
     name: 'Joseph Miseda',
     role: 'Managing Partner, Editorial & Technical Operations',
     affiliations: 'Production Architecture · Multi-Contributor Volumes · LaTeX & Publisher Compliance',
     image: '/images/joseph-miseda.jpg',
     bio: 'Directs manuscript production pipelines from rough concept and raw drafts to contract-ready proposals and press-compliant volumes. Specializes in multi-author handbook coordination, structural narrative architecture, citation forensics, and back-of-book indexing.',
+  },
+  {
+    initials: 'EB',
+    name: 'Senior Faculty Editorial Board',
+    role: 'Discipline-Matched Doctoral Specialists',
+    affiliations: 'Ph.D. Peer Reviewers · Routledge, Cognella, Oxford & Q1 Journal Standards',
+    image: '',
+    bio: 'Every engagement is paired with a published doctoral specialist matched to your field and target press. Our editorial bench sets the methodological rigor, peer-review alignment, and scholarly compliance standards across every deliverable.',
   },
 ]
 

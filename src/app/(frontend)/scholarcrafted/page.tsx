@@ -65,7 +65,7 @@ import { SECTION_SPACING, INNER_WIDTH, READING_WIDTH } from '@/layout'
 const testimonials = [
   {
     quote:
-      'Orchestrating a 22-author handbook for Routledge was an administrative nightmare. The Principia team handled all contributor compliance formatting and typeset the entire volume seamlessly. They saved our publication timeline.',
+      'Orchestrating a 22-author handbook for Routledge was an administrative nightmare. The ScholarCrafted team handled all contributor compliance formatting and typeset the entire volume seamlessly. They saved our publication timeline.',
     author: 'DR. M. ROBERTS, ASSOCIATE PROFESSOR',
     institution: 'DEPARTMENT OF SOCIOLOGY (HANDBOOK EDITOR)',
   },
@@ -77,7 +77,7 @@ const testimonials = [
   },
   {
     quote:
-      'The Correspondence Buffer is a game-changer. When the journal sent back major revisions, the team drafted the entire reply matrix and locked it to our submission draft. I approved it in 60 seconds.',
+      'The Correspondence Buffer kept me in full control through a difficult major-revision round. They mapped every reviewer objection into a structured response matrix and verified my revisions against the submission draft, so nothing slipped through.',
     author: 'DR. E. HAYES, TENURE-TRACK ASSISTANT PROFESSOR',
     institution: 'DEPARTMENT OF PUBLIC POLICY',
   },
@@ -98,7 +98,7 @@ const homeFaqs = [
   },
   {
     q: 'How does the project scoping process work?',
-    a: 'You submit your manuscript details (word count, target journal or press, and current draft). Within 24 hours, Dr. Micah Dobson delivers a comprehensive, itemized milestone proposal outlining exact deliverables, schedule, and pricing. You can also schedule an optional 15-minute scoping call to discuss your timeline before initiating work.',
+    a: 'You submit your manuscript details (word count, target journal or press, and current draft). Within 24 hours, our senior faculty desk delivers a comprehensive, itemized milestone proposal outlining exact deliverables, schedule, and pricing. You can also schedule an optional 15-minute scoping call to discuss your timeline before initiating work.',
   },
   {
     q: 'What is your turnaround time, and can you accommodate urgent defense or submission deadlines?',
@@ -570,7 +570,7 @@ function PublicationExecutionFlowSection({ active }: { active: Record<string, st
     {
       num: '02',
       title: 'Argument Extraction',
-      desc: 'Condense sprawling 15k+ dissertation chapters into sharp, defensible 7k–9k journal logic.',
+      desc: 'Structure sprawling 15k+ dissertation chapters into sharp 7k–9k journal arguments, with every cut tracked for your approval.',
     },
     {
       num: '03',
@@ -1105,11 +1105,11 @@ export default function ScholarCraftedLanding() {
                     fontWeight: 700,
                   }}
                 >
-                  Your research<br />deserves to be published.<br />We make it happen.
+                  Your research<br />deserves to be published.<br />We clear the path to print.
                 </Title>
 
                 <p style={{ margin: 0, fontSize: 'clamp(0.95rem, 1.8vw, 1.1rem)', lineHeight: 1.7, color: 'rgba(255,255,255,0.82)', maxWidth: '56ch' }}>
-                  From journal articles and R&amp;R rebuttals to press book proposals, edited handbooks, and research grants. Faculty-directed production built to get your work published.
+                  From journal articles and R&amp;R rebuttals to press book proposals, edited handbooks, and research grants. Faculty-directed editing and production that keeps your argument and voice unmistakably yours.
                 </p>
 
                 {/* Buttons — side-by-side with shorter labels */}

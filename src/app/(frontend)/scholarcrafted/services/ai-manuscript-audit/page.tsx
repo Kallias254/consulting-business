@@ -63,7 +63,7 @@ const auditLayers = [
   {
     num: '06',
     title: '1-Page Executive Faculty Risk Memo',
-    desc: 'A concise briefing outlining the top 3 vulnerabilities peer reviewers will challenge, accompanied by an optional complimentary 15-minute consultation with Dr. Micah Dobson.',
+    desc: 'A concise briefing outlining the top 3 vulnerabilities peer reviewers will challenge, accompanied by an optional complimentary 15-minute debrief consultation with our editorial desk.',
   },
 ]
 
@@ -84,7 +84,7 @@ const pricingTiers = [
       'Structural consistency & argument alignment audit',
       'Target journal scope matching & desk-rejection risk screening',
       '1-Page Executive Faculty Risk Memo identifying critical vulnerabilities',
-      'Optional 15-minute debrief consultation with Dr. Micah Dobson',
+      'Optional 15-minute debrief consultation with our senior editorial desk',
       '★ 100% Fee Credit: $29 credited toward full Word Track-Changes editing',
     ],
     href: '/order?service=ai-audit&tier=single',
@@ -105,7 +105,7 @@ const pricingTiers = [
       '• Review 3: Final pre-submission / camera-ready proof check',
       'Everything in Single Audit included for all 3 drafts',
       'Priority 24-hour diagnostic turnaround queue',
-      'Direct follow-up consultation with Dr. Micah Dobson after each review',
+      'Direct follow-up consultation with our editorial desk after each review',
       '★ 100% Fee Credit: $69 credited toward full Word Track-Changes editing',
     ],
     href: '/order?service=ai-audit&tier=bundle',
@@ -119,7 +119,7 @@ const auditComparison = [
   { feature: 'Methods-to-Results Alignment Check', single: true, bundle: true },
   { feature: 'Target Journal Fit & Desk-Rejection Screening', single: true, bundle: true },
   { feature: '1-Page Executive Faculty Risk Memo', single: true, bundle: true },
-  { feature: 'Optional 15-Minute Zoom Debrief with Dr. Micah Dobson', single: true, bundle: true },
+  { feature: 'Optional 15-Minute Zoom Debrief with Our Editorial Desk', single: true, bundle: true },
   { feature: '100% Fee Credit Toward Full Word Track-Changes Editing', single: '$29 Credit', bundle: '$69 Credit' },
   { feature: 'Number of Full Manuscript Screenings Included', single: '1 Draft', bundle: '3 Drafts' },
   { feature: 'Post-Revision & Camera-Ready Re-audit', single: false, bundle: true },
@@ -401,7 +401,7 @@ export default function AiManuscriptAuditPage() {
                   {
                     step: '3',
                     title: 'Optional 15-Min Faculty Debrief',
-                    desc: 'Schedule an optional 1-on-1 consultation with Dr. Micah Dobson to discuss findings and plan your revision strategy.',
+                    desc: 'Schedule an optional 1-on-1 consultation with our editorial desk to discuss findings and plan your revision strategy.',
                   },
                   {
                     step: '4',

@@ -107,7 +107,7 @@ const orderFAQs = [
   },
   {
     q: 'How does the project scoping and proposal process work?',
-    a: 'You submit your project details, target publication, and manuscript draft (or word count). Within 24 hours, Dr. Micah Dobson personally assesses your narrative structure and delivers an itemized milestone proposal outlining exact deliverables, schedule, and pricing. You can also schedule an optional 15-minute scoping call before work begins.',
+    a: 'You submit your project details, target publication, and manuscript draft (or word count). Within 24 hours, our senior editorial desk assesses your narrative structure and delivers an itemized milestone proposal outlining exact deliverables, schedule, and pricing. You can also schedule an optional 15-minute scoping call before work begins.',
   },
   {
     q: 'How does the 50/50 payment milestone plan work?',
@@ -263,7 +263,7 @@ function OrderPageContent() {
                 style={{ border: `1px solid ${active.accent}45` }}
               >
                 <Text size="xs" fw={600} c={active.primary} style={{ letterSpacing: '0.04em' }}>
-                  Referred by <span style={{ color: active.accent, fontWeight: 700 }}>Dr. Micah J. Dobson</span> &mdash; Priority 24-Hour Project Scoping
+                  <span style={{ color: active.accent, fontWeight: 700 }}>Partner Network Referral</span> · Priority 24-Hour Project Scoping
                 </Text>
               </Box>
             )}
@@ -331,7 +331,7 @@ function OrderPageContent() {
                       Project Brief Received
                     </Title>
                     <Text size="sm" c="dimmed" lh={1.7} style={{ maxWidth: '48ch' }}>
-                      Thank you, {firstName || 'Scholar'}. Dr. Micah Dobson is personally reviewing your project brief and preparing a custom milestone proposal with guaranteed delivery timelines and 50/50 payment terms.
+                      Thank you, {firstName || 'Scholar'}. Our senior editorial desk is reviewing your project brief and preparing a custom milestone proposal with guaranteed delivery timelines and 50/50 payment terms.
                     </Text>
 
                     <Box
@@ -350,7 +350,7 @@ function OrderPageContent() {
                           2. The proposal will include itemized deliverables, milestone phases, and an exact delivery date.
                         </Text>
                         <Text size="xs" c="dimmed">
-                          3. If you requested a scoping call, Dr. Dobson will reach out with direct calendar availability.
+                          3. If you requested a scoping call, our Managing Director will reach out with direct calendar availability.
                         </Text>
                       </Stack>
                     </Box>
@@ -720,8 +720,8 @@ function OrderPageContent() {
                 },
                 {
                   icon: <IconUserCheck size={24} color={active.accent} />,
-                  title: 'Direct Faculty Collaboration',
-                  desc: 'No anonymous ticket queues. Direct collaborative dialogue with Dr. Micah Dobson and your doctoral editor.',
+                  title: 'Direct Editorial Collaboration',
+                  desc: 'No anonymous ticket queues. Direct dialogue with our Managing Director and your discipline-matched doctoral editor.',
                 },
               ].map((card, i) => (
                 <EditorialReveal key={i} delay={i * 60}>

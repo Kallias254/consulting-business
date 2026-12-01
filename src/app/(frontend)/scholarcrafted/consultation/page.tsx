@@ -26,9 +26,7 @@ import { Navbar } from '../_components/Navbar'
 import { Footer } from '../_components/Footer'
 import { INNER_WIDTH } from '@/layout'
 
-// ─── SWAP THIS WHEN MICAH SENDS HIS CALENDLY LINK ───────────────────────────
 const CALENDLY_URL = 'https://calendly.com/misedajoseph-30-minutes-call/discovery-session'
-// ─────────────────────────────────────────────────────────────────────────────
 
 // Colour params matched to midnight palette (no # prefix)
 const CALENDLY_THEMED_URL = `${CALENDLY_URL}?background_color=F1F3F5&text_color=002147&primary_color=708090&hide_gdpr_banner=1`
@@ -62,7 +60,7 @@ function ConsultationPageContent() {
               Schedule a Scoping Consultation
             </Title>
             <Text size="md" c="dimmed" lh={1.7} style={{ maxWidth: '58ch' }}>
-              A focused 20-minute session. Dr. Dobson reviews your project details beforehand and comes prepared — this is a working conversation, not a discovery call.
+              A focused 20-minute session. Our Managing Director reviews your project details beforehand and comes prepared. This is a working conversation, not a generic discovery call.
             </Text>
           </Stack>
 
@@ -79,7 +77,7 @@ function ConsultationPageContent() {
             <Box style={{ gridColumn: 'span 5' }}>
               <Stack gap="xl">
 
-                {/* Dr. Dobson credentials */}
+                {/* Institutional & press standards */}
                 <Box p={rem(28)} bg={active.surface} style={{ border: `1px solid ${active.primary}15` }}>
                   <Stack gap="md">
                     <Group gap="sm" align="center">
@@ -87,11 +85,11 @@ function ConsultationPageContent() {
                         <IconAward size={18} />
                       </ThemeIcon>
                       <Text fw={700} size="sm" c={active.primary}>
-                        College Board AP Research Reader
+                        University Press &amp; Q1 Journal Standards
                       </Text>
                     </Group>
                     <Text size="xs" c="dimmed" lh={1.6}>
-                      Certified evaluator of high-stakes academic research design and methodology. Your manuscript is reviewed with senior faculty standards — never an automated summary.
+                      Every manuscript is scoped against peer-review and university press criteria (Routledge, Cognella, Oxford, Cambridge, and Q1 journals) with a matched doctoral specialist, never an automated summary.
                     </Text>
 
                     <Divider color={`${active.primary}10`} />
@@ -99,15 +97,15 @@ function ConsultationPageContent() {
                     <Stack gap="xs">
                       <Group gap="xs" align="center">
                         <IconCheck size={14} color={active.accent} />
-                        <Text size="xs" c="dimmed">Strict Non-Disclosure & Confidentiality</Text>
+                        <Text size="xs" c="dimmed">Strict Non-Disclosure &amp; Confidentiality</Text>
                       </Group>
                       <Group gap="xs" align="center">
                         <IconCheck size={14} color={active.accent} />
-                        <Text size="xs" c="dimmed">Zero Ghostwriting — Absolute Academic Ethics</Text>
+                        <Text size="xs" c="dimmed">Zero Ghostwriting: Absolute Academic Ethics</Text>
                       </Group>
                       <Group gap="xs" align="center">
                         <IconCheck size={14} color={active.accent} />
-                        <Text size="xs" c="dimmed">Direct Peer-to-Peer Consultation via Zoom</Text>
+                        <Text size="xs" c="dimmed">Direct Scoping Consultation via Zoom</Text>
                       </Group>
                     </Stack>
                   </Stack>
@@ -133,7 +131,7 @@ function ConsultationPageContent() {
                         <Stack gap={2}>
                           <Text size="sm" fw={600} c={active.primary}>20-Minute Working Session</Text>
                           <Text size="xs" c="dimmed" lh={1.5}>
-                            Not a sales call. Come with your bottleneck clearly in mind — Dr. Dobson will give you a direct faculty perspective and a clear path forward.
+                            Not a sales pitch. Come with your bottleneck clearly in mind, and leave with a concrete production plan and clear next steps.
                           </Text>
                         </Stack>
                       </Group>

@@ -100,7 +100,7 @@ export default function PrivateCoachingPage() {
                 </Title>
               </Stack>
               <Text size="lg" lh={1.6} c="dimmed" style={{ fontSize: rem(20) }}>
-                Defend your Master's thesis or doctoral dissertation, dismantle advisor roadblocks, and navigate early-career tenure with 1-on-1 counsel led by Dr. Micah Dobson—College Board AP Research Reader and faculty peer.
+                Defend your Master's thesis or doctoral dissertation, dismantle advisor roadblocks, and navigate early-career tenure with structured 1-on-1 counsel led by our senior faculty editorial bench.
               </Text>
               
               <Group gap="md">

@@ -147,11 +147,11 @@ const AI_AUDIT_TIER_META: Record<string, { label: string; flatPrice: number; pri
     desc: 'Complete section-by-section diagnostic breakdown against 200M+ research papers, hallucinated citation detection, and 1-Page Faculty Risk Memo with optional debrief call. 100% credited toward full editing.',
   },
   bundle: {
-    label: 'AI Manuscript Audit — Revision Bundle (3 Reviews)',
+    label: 'AI Manuscript Audit · Revision Bundle (3 Reviews)',
     flatPrice: 69,
     priceStr: '$69 flat fee',
     turnaround: '24–48 hours per review',
-    desc: '3 full manuscript audits across your project lifecycle (initial draft, advisor revision, and pre-submission check). Includes follow-up consultations with Dr. Micah Dobson. 100% credited toward editing.',
+    desc: '3 full manuscript audits across your project lifecycle (initial draft, advisor revision, and pre-submission check). Includes follow-up consultations with our senior editorial desk. 100% credited toward editing.',
   },
 }
 
@@ -354,11 +354,11 @@ function RequestReviewContent() {
                 <Text size="md" c="dimmed" lh={1.7} style={{ maxWidth: '44ch' }}>
                   {intent === 'start' ? (
                     <>
-                      Dr. Micah Dobson will review your manuscript and send a <strong style={{ color: active.primary }}>50% deposit invoice</strong> to <strong style={{ color: active.primary }}>{email}</strong> within 24 hours. Work commences upon receipt.
+                      Our senior editorial desk will review your manuscript and send a <strong style={{ color: active.primary }}>50% deposit invoice</strong> to <strong style={{ color: active.primary }}>{email}</strong> within 24 hours. Work commences upon receipt.
                     </>
                   ) : (
                     <>
-                      Dr. Micah Dobson will review your project personally and send a scoped quote to <strong style={{ color: active.primary }}>{email}</strong> within 24 hours.
+                      Our senior editorial desk will review your project and send a scoped quote to <strong style={{ color: active.primary }}>{email}</strong> within 24 hours.
                     </>
                   )}
                 </Text>
@@ -545,7 +545,7 @@ function RequestReviewContent() {
                           <>
                             <IconUpload size={26} color="#888" />
                             <Text size="sm" fw={700} c={active.primary}>Click to upload your manuscript</Text>
-                            <Text size="xs" c="dimmed">.docx, .pdf, .rtf: or reply to Dr. Dobson's quote email to attach later</Text>
+                            <Text size="xs" c="dimmed">.docx, .pdf, .rtf: or reply to your scoping quote email to attach later</Text>
                           </>
                         )}
                       </UnstyledButton>
@@ -1016,7 +1016,7 @@ function RequestReviewContent() {
                     'Strict non-disclosure on all manuscripts',
                     'Zero generative AI used on your text',
                     '100% Track Changes delivery in Word',
-                    'Personal scoping & review by Dr. Micah Dobson',
+                    'Direct scoping & review by our senior editorial desk',
                   ].map((pt, i) => (
                     <Group key={i} gap={rem(8)} align="flex-start" wrap="nowrap">
                       <IconCheck size={13} color={active.accent} style={{ flexShrink: 0, marginTop: rem(2) }} />

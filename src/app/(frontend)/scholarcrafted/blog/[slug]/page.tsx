@@ -37,7 +37,7 @@ const articleContent: Record<
     title: 'What to do when your Dissertation Chair ghosts you.',
     category: 'COMMITTEE POLITICS',
     readTime: '6 min read',
-    author: 'Micah, PhD',
+    author: 'ScholarCrafted Editorial Board',
     date: 'April 2026',
     heroColor: 'var(--color-primary)',
     body: [
@@ -54,7 +54,7 @@ const articleContent: Record<
     title: 'Why your qualitative thematic analysis was rejected (and how to fix it).',
     category: 'METHODOLOGY',
     readTime: '8 min read',
-    author: 'Micah, PhD',
+    author: 'ScholarCrafted Editorial Board',
     date: 'March 2026',
     heroColor: 'var(--color-primary)',
     body: [
@@ -70,7 +70,7 @@ const articleContent: Record<
     title: "The 'ABD' Trap: How to restart your research after a 6-month break.",
     category: 'STRATEGY',
     readTime: '5 min read',
-    author: 'Micah, PhD',
+    author: 'ScholarCrafted Editorial Board',
     date: 'February 2026',
     heroColor: 'var(--color-primary)',
     body: [
@@ -86,7 +86,7 @@ const articleContent: Record<
     title: 'How to properly align your Research Questions with your Paradigm.',
     category: 'METHODOLOGY',
     readTime: '10 min read',
-    author: 'Micah, PhD',
+    author: 'ScholarCrafted Editorial Board',
     date: 'January 2026',
     heroColor: 'var(--color-primary)',
     body: [
