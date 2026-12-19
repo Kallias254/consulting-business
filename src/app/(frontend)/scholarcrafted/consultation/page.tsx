@@ -45,7 +45,7 @@ function ConsultationPageContent() {
           {/* Page Header */}
           <Stack gap="xs" mb={rem(60)} style={{ maxWidth: 680 }}>
             <Badge variant="outline" color="dark" radius={0} size="sm" style={{ alignSelf: 'flex-start' }}>
-              DIRECT FACULTY ADVISORY
+              EDITORIAL CONSULTATION
             </Badge>
             <Title
               order={1}
@@ -60,7 +60,7 @@ function ConsultationPageContent() {
               Schedule an Intro Session
             </Title>
             <Text size="md" c="dimmed" lh={1.7} style={{ maxWidth: '58ch' }}>
-              A relaxed conversation to talk through what you&apos;re working on, your timeline, and where you want the manuscript to go. No prep or commitment needed.
+              A relaxed conversation to talk through what you&apos;re working on, your timeline, and the kind of editorial support you&apos;re looking for. No prep or commitment needed.
             </Text>
           </Stack>
 
@@ -178,7 +178,7 @@ function ConsultationPageContent() {
                       Bring your project wherever it is.
                     </Title>
                     <Text size="md" c="dimmed" lh={1.7} style={{ maxWidth: '48ch' }}>
-                      A stalled chapter, a committee concern, a thesis you&apos;re converting to a journal article. There&apos;s no obligation afterward — if it&apos;s not the right fit, you&apos;ll still leave with a clear next step.
+                      A stalled chapter, a book proposal, or an article heading to peer review. We&apos;ll walk through scope, turnaround, and next steps so you leave with a clear picture, whether we end up working together or not.
                     </Text>
                   </Stack>
 
