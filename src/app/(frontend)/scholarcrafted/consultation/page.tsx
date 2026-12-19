@@ -57,10 +57,10 @@ function ConsultationPageContent() {
                 fontFamily: 'var(--font-serif)',
               }}
             >
-              Schedule a Scoping Consultation
+              Schedule an Intro Session
             </Title>
             <Text size="md" c="dimmed" lh={1.7} style={{ maxWidth: '58ch' }}>
-              A focused 20-minute session. Our Managing Director reviews your project details beforehand and comes prepared. This is a working conversation, not a generic discovery call.
+              A relaxed conversation to talk through what you&apos;re working on, your timeline, and where you want the manuscript to go. No prep or commitment needed.
             </Text>
           </Stack>
 
@@ -105,7 +105,7 @@ function ConsultationPageContent() {
                       </Group>
                       <Group gap="xs" align="center">
                         <IconCheck size={14} color={active.accent} />
-                        <Text size="xs" c="dimmed">Direct Scoping Consultation via Zoom</Text>
+                        <Text size="xs" c="dimmed">Direct Intro Session via Google Meet</Text>
                       </Group>
                     </Stack>
                   </Stack>
@@ -129,9 +129,9 @@ function ConsultationPageContent() {
                           <IconCalendarEvent size={16} color={active.accent} />
                         </Box>
                         <Stack gap={2}>
-                          <Text size="sm" fw={600} c={active.primary}>20-Minute Working Session</Text>
+                          <Text size="sm" fw={600} c={active.primary}>Relaxed Intro Conversation</Text>
                           <Text size="xs" c="dimmed" lh={1.5}>
-                            Not a sales pitch. Come with your bottleneck clearly in mind, and leave with a concrete production plan and clear next steps.
+                            Not a sales pitch. Share where your manuscript is right now, and leave with a clear sense of options and next steps.
                           </Text>
                         </Stack>
                       </Group>
@@ -141,9 +141,9 @@ function ConsultationPageContent() {
                           <IconClock size={16} color={active.accent} />
                         </Box>
                         <Stack gap={2}>
-                          <Text size="sm" fw={600} c={active.primary}>Zoom Link Generated on Booking</Text>
+                          <Text size="sm" fw={600} c={active.primary}>Google Meet Link Sent Automatically</Text>
                           <Text size="xs" c="dimmed" lh={1.5}>
-                            A private meeting room is created automatically and sent to your email the moment you confirm.
+                            A calendar invite with your private Google Meet link is sent to your email the moment you book.
                           </Text>
                         </Stack>
                       </Group>
@@ -197,12 +197,12 @@ function ConsultationPageContent() {
                       w={{ base: '100%', sm: 'auto' }}
                       style={{ maxWidth: rem(360) }}
                     >
-                      Schedule Your Call
+                      Schedule an Intro Session
                     </Button>
                   </a>
 
                   <Text size="xs" c="dimmed" style={{ letterSpacing: '0.04em' }}>
-                    20 minutes · Zoom · No obligation
+                    Intro Session · Google Meet · No obligation
                   </Text>
                 </Stack>
               </Box>

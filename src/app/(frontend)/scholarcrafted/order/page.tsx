@@ -180,6 +180,7 @@ function OrderPageContent() {
   const [wantCall, setWantCall] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
   const [showBackToTop, setShowBackToTop] = useState(false)
 
@@ -200,6 +201,7 @@ function OrderPageContent() {
       return
     }
     setTypeError(false)
+    setSubmitError(null)
     setIsSubmitting(true)
 
     const chosenOption = PROJECT_TYPE_OPTIONS.find((p) => p.value === selectedProjectType)
@@ -214,10 +216,9 @@ function OrderPageContent() {
       formData.append('institution', institution)
       formData.append('documentType', `${typeLabel} (${discipline}) · Target: ${targetPub || 'Not specified'}`)
       formData.append('service', selectedProjectType)
-      formData.append('tier', selectedProjectType)
       if (wordCount) formData.append('wordCount', String(wordCount))
       if (deadline) formData.append('deadline', deadline)
-      formData.append('instructions', `${isMicahReferral ? '[REFERRED BY DR. MICAH DOBSON] ' : ''}${instructions}${wantCall ? ' [REQUESTED 15-MIN SCOPING CALL]' : ''}`)
+      formData.append('instructions', `${isMicahReferral ? '[REFERRED BY DR. MICAH DOBSON] ' : ''}${instructions}${wantCall ? ' [REQUESTED INTRO CALL]' : ''}`)
       formData.append('intent', 'quote')
       if (file) {
         formData.append('file', file)
@@ -230,11 +231,13 @@ function OrderPageContent() {
 
       if (!res.ok) {
         console.error('[submit-project] Non-OK response:', res.status)
+        setSubmitError('Something went wrong sending your brief. Please try again or email joseph@scholarcrafted.com directly.')
+        return
       }
       setSubmitted(true)
     } catch (err) {
       console.error(err)
-      setSubmitted(true)
+      setSubmitError('Network error sending your brief. Please try again or email joseph@scholarcrafted.com directly.')
     } finally {
       setIsSubmitting(false)
     }
@@ -328,32 +331,11 @@ function OrderPageContent() {
                         fontWeight: 600,
                       }}
                     >
-                      Project Brief Received
+                      Brief Received
                     </Title>
-                    <Text size="sm" c="dimmed" lh={1.7} style={{ maxWidth: '48ch' }}>
-                      Thank you, {firstName || 'Scholar'}. Our senior editorial desk is reviewing your project brief and preparing a custom milestone proposal with guaranteed delivery timelines and 50/50 payment terms.
+                    <Text size="sm" c="dimmed" lh={1.7} style={{ maxWidth: '46ch' }}>
+                      Thanks, {firstName || 'there'}. We have your notes and will reply by email within 24 hours with a clear scope, timeline, and quote.
                     </Text>
-
-                    <Box
-                      p={rem(20)}
-                      bg={active.background}
-                      style={{ border: `1px solid ${active.primary}12`, width: '100%', textAlign: 'left' }}
-                    >
-                      <Text size="xs" fw={700} c={active.primary} mb={rem(6)} style={{ letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                        Next Steps:
-                      </Text>
-                      <Stack gap={rem(6)}>
-                        <Text size="xs" c="dimmed">
-                          1. A formal scoped proposal will be emailed to <strong>{email}</strong> within 24 hours.
-                        </Text>
-                        <Text size="xs" c="dimmed">
-                          2. The proposal will include itemized deliverables, milestone phases, and an exact delivery date.
-                        </Text>
-                        <Text size="xs" c="dimmed">
-                          3. If you requested a scoping call, our Managing Director will reach out with direct calendar availability.
-                        </Text>
-                      </Stack>
-                    </Box>
 
                     <Group gap="md">
                       <Anchor
@@ -371,7 +353,7 @@ function OrderPageContent() {
                             fontWeight: 600,
                           }}
                         >
-                          Book 15-Min Scoping Call Now
+                          Book an Intro Session
                         </Button>
                       </Anchor>
                       <Button
@@ -385,7 +367,7 @@ function OrderPageContent() {
                           fontWeight: 600,
                         }}
                       >
-                        Submit Another Scope
+                        Submit Another Brief
                       </Button>
                     </Group>
                   </Stack>
@@ -556,6 +538,12 @@ function OrderPageContent() {
                         onChange={(e) => setWantCall(e.currentTarget.checked)}
                         styles={{ label: { fontSize: rem(13), color: active.primary } }}
                       />
+
+                      {submitError && (
+                        <Text size="sm" c="red" fw={500}>
+                          {submitError}
+                        </Text>
+                      )}
 
                       <Button
                         type="submit"

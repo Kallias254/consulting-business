@@ -138,6 +138,10 @@ export async function POST(req: NextRequest) {
 
     if (adminNotification.error) {
       console.error('[submit-project] Resend admin notification error:', adminNotification.error)
+      return NextResponse.json(
+        { success: false, error: 'Failed to deliver project brief' },
+        { status: 502 },
+      )
     }
 
     // ── 2. Confirm to client ───────────────────────────────────────────────────
@@ -199,6 +203,8 @@ function getServiceLabel(service: string, tier: string): string {
   const serviceMap: Record<string, string> = {
     'journal-article': 'Journal Article or Dissertation Chapter',
     'book-monograph': 'Book Monograph or University Press Proposal',
+    'edited-handbook': 'Edited Volume or Multi-Contributor Handbook',
+    'grant-fellowship': 'Research Grant or Fellowship Proposal',
     'full-dissertation': "Full Dissertation or Master's Thesis (Pre-Defense)",
     'rnr-rebuttal': 'Revise & Resubmit (R&R) Response & Overhaul',
     'bespoke-latex': 'Bespoke Project, Multi-Author Volume, or LaTeX / Typst',
@@ -216,6 +222,8 @@ function getServiceLabel(service: string, tier: string): string {
   const tierMap: Record<string, string> = {
     'journal-article': 'Journal Article / Chapter',
     'book-monograph': 'Book Monograph / Proposal',
+    'edited-handbook': 'Edited Volume / Handbook',
+    'grant-fellowship': 'Grant / Fellowship Proposal',
     'full-dissertation': 'Dissertation / Thesis',
     'rnr-rebuttal': 'R&R Response',
     'bespoke-latex': 'Bespoke / Multi-Author',
@@ -232,6 +240,7 @@ function getServiceLabel(service: string, tier: string): string {
     full: 'Full Publication Pack',
   }
   const svc = serviceMap[service] || service
+  if (!tier || tier === service) return svc
   const t = tierMap[tier] || tier
-  return t ? `${svc} — ${t}` : svc
+  return t && t !== svc ? `${svc} — ${t}` : svc
 }
