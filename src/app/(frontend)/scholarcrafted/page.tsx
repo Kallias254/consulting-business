@@ -588,7 +588,7 @@ function AcademicStandardsBar({ active }: { active: Record<string, string> }) {
       <Container size={1340} px={{ base: 'md', sm: 'xl' }}>
         <SimpleGrid cols={{ base: 2, sm: 4 }} spacing={{ base: 'lg', md: 'xl' }}>
           {[
-            { val: 'Direct Editing', label: 'Dedicated Partner · Word & LaTeX Track Changes' },
+            { val: '100% Human', label: 'Dedicated Partner · Track Changes' },
             { val: '24 Hours', label: 'Clear Fixed Milestone Proposal' },
             { val: 'Strict NDA', label: 'Confidential & Author-Owned Voice' },
             { val: '3 Lanes', label: 'Journals · Books & Handbooks · Grants' },
