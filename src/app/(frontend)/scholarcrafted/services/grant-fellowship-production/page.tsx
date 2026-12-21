@@ -196,8 +196,95 @@ export default function GrantFellowshipProductionPage() {
         </Container>
       </Box>
 
-      {/* ── Quality Commitments ── */}
+      {/* ── Illustrative Deliverable Preview: Funder Rubric & Compliance Sheet ── */}
       <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>
+        <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
+          <Stack gap={rem(32)}>
+            <Box style={{ maxWidth: 780 }}>
+              <Text size="xs" fw={700} c={active.accent} style={{ letterSpacing: '0.18em', textTransform: 'uppercase' }}>
+                ILLUSTRATIVE DELIVERABLE FORMAT
+              </Text>
+              <Title order={2} mt="xs" style={{ fontFamily: 'var(--font-serif)', fontSize: rem(30), color: active.primary, fontWeight: 600 }}>
+                How we audit a grant packet against reviewer scoring rubrics.
+              </Title>
+              <Text size="sm" c="dimmed" mt="sm" lh={1.7}>
+                Every narrative section, biosketch, and formatting rule is checked against the funder’s solicitation so panels immediately see the significance and feasibility of your proposal.
+              </Text>
+            </Box>
+
+            <Box
+              bg={active.background}
+              style={{
+                border: `1px solid ${active.primary}16`,
+                borderTop: `3px solid ${active.accent}`,
+                overflow: 'hidden',
+              }}
+            >
+              <Box px={{ base: rem(16), md: rem(24) }} py={rem(12)} bg={active.primary}>
+                <Group justify="space-between" align="center" wrap="wrap" gap="xs">
+                  <Text size="xs" fw={700} style={{ color: '#ffffff', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                    Rubric Alignment &amp; Compliance Audit &middot; Anonymized Sample
+                  </Text>
+                  <Text size="xs" style={{ color: 'rgba(255,255,255,0.72)' }}>
+                    NSF / NIH / Foundation / Fellowship Spec Ready
+                  </Text>
+                </Group>
+              </Box>
+
+              {[
+                {
+                  criterion: 'Intellectual Merit & Aims',
+                  audit: 'Surfaced core hypothesis in paragraph one of Project Summary and aligned Aim 1–3 milestones directly to evaluation metrics.',
+                  spec: '15-page narrative limit · 11pt verified',
+                },
+                {
+                  criterion: 'Multi-PI Narrative Cohesion',
+                  audit: 'Unified terminology, section transitions, and voice across three co-investigator drafts without altering scientific claims.',
+                  spec: 'Zero cross-section contradictions',
+                },
+                {
+                  criterion: 'Agency Compliance Pack',
+                  audit: 'Audited biosketches, references cited, budget justification math, and margin/font specifications before portal upload.',
+                  spec: 'Zero technical rejection triggers',
+                },
+              ].map((row, idx, arr) => (
+                <SimpleGrid
+                  key={row.criterion}
+                  cols={{ base: 1, md: 3 }}
+                  spacing={{ base: 'sm', md: 'lg' }}
+                  px={{ base: rem(16), md: rem(24) }}
+                  py={{ base: rem(16), md: rem(20) }}
+                  style={{
+                    borderBottom: idx < arr.length - 1 ? `1px solid ${active.primary}12` : undefined,
+                  }}
+                >
+                  <Box>
+                    <Text size="xs" fw={700} c={active.accent} style={{ letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                      {row.criterion}
+                    </Text>
+                  </Box>
+                  <Box>
+                    <Text size="xs" c={active.primary} lh={1.6} style={{ opacity: 0.9 }}>
+                      {row.audit}
+                    </Text>
+                  </Box>
+                  <Box>
+                    <Group gap="xs" align="center" wrap="nowrap">
+                      <IconCheck size={14} color={active.accent} style={{ flexShrink: 0 }} />
+                      <Text size="xs" c="dimmed" fw={600}>
+                        {row.spec}
+                      </Text>
+                    </Group>
+                  </Box>
+                </SimpleGrid>
+              ))}
+            </Box>
+          </Stack>
+        </Container>
+      </Box>
+
+      {/* ── Quality Commitments ── */}
+      <Box component="section" py={SECTION_SPACING} bg={active.background} style={{ borderTop: `1px solid ${active.primary}12` }}>
         <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
           <Stack gap={rem(40)}>
             <Box style={{ maxWidth: 760 }}>
@@ -228,7 +315,7 @@ export default function GrantFellowshipProductionPage() {
                 },
               ].map((feat, i) => (
                 <EditorialReveal key={i} delay={i * 60}>
-                  <EditorialCard p={{ base: rem(24), md: rem(28) }} bg={active.background} style={{ height: '100%' }}>
+                  <EditorialCard p={{ base: rem(24), md: rem(28) }} bg={active.surface} style={{ height: '100%' }}>
                     <Box mb="md">{feat.icon}</Box>
                     <Text fw={700} size="sm" c={active.primary} mb={rem(6)}>
                       {feat.title}
@@ -302,12 +389,7 @@ export default function GrantFellowshipProductionPage() {
                       Plan Grant Packet
                     </Button>
                   </Link>
-                  <a
-                    href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ textDecoration: 'none' }}
-                  >
+                  <Link href="/consultation" style={{ textDecoration: 'none' }}>
                     <Button
                       fullWidth
                       size="md"
@@ -320,9 +402,9 @@ export default function GrantFellowshipProductionPage() {
                         height: rem(48),
                       }}
                     >
-                      Book a Call
+                      Intro Session
                     </Button>
-                  </a>
+                  </Link>
                 </SimpleGrid>
               </Stack>
             </SimpleGrid>

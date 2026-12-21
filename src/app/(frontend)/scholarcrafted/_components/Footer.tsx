@@ -14,8 +14,6 @@ import {
 } from '@mantine/core'
 import Link from 'next/link'
 import {
-  IconBrandLinkedin,
-  IconBrandInstagram,
   IconMail,
 } from '@tabler/icons-react'
 import { Logo } from './Logo'
@@ -49,38 +47,20 @@ export function Footer({ bg }: { bg?: string }) {
               lh={1.7}
               c="rgba(255,255,255,0.75)"
             >
-              A faculty-led post-draft execution firm. We handle the technical production work: line editing, formatting, citation audits, and publisher preparation that turns a finished manuscript into a published work.
+              A human-led academic editorial &amp; production studio. We handle developmental editing, formatting, citation verification, and publisher preparation that turns a finished draft into a published work.
             </Text>
 
-            {/* Contact & Social */}
+            {/* Direct Contact */}
             <Group gap="md" align="center">
               <a
-                href="mailto:contact@scholarcrafted.com"
+                href="mailto:joseph@scholarcrafted.com"
                 className="social-icon-link"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: rem(6), textDecoration: 'none' }}
               >
                 <IconMail size={18} />
-                <Text size="sm" c="rgba(255,255,255,0.65)" style={{ transition: 'color 0.2s ease' }}>
-                  contact@scholarcrafted.com
+                <Text size="sm" c="rgba(255,255,255,0.72)" style={{ transition: 'color 0.2s ease' }}>
+                  joseph@scholarcrafted.com
                 </Text>
-              </a>
-            </Group>
-            <Group gap="md">
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                className="social-icon-link"
-              >
-                <IconBrandLinkedin size={22} />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                className="social-icon-link"
-              >
-                <IconBrandInstagram size={22} />
               </a>
             </Group>
           </Stack>
@@ -102,12 +82,7 @@ export function Footer({ bg }: { bg?: string }) {
               </Link>
               <Link href="/services/monograph-architecture" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Text size="sm" className="footer-link">
-                  Book Monographs &amp; University Press
-                </Text>
-              </Link>
-              <Link href="/services/monograph-architecture" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <Text size="sm" className="footer-link">
-                  5-Stage Academic Book Production
+                  Books, Proposals &amp; Edited Handbooks
                 </Text>
               </Link>
               <Link href="/order?type=rnr" style={{ textDecoration: 'none', color: 'inherit' }}>
@@ -125,11 +100,6 @@ export function Footer({ bg }: { bg?: string }) {
                   Grant &amp; Fellowship Production
                 </Text>
               </Link>
-              <Link href="/order" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <Text size="sm" className="footer-link" style={{ color: `${active.accent} !important`, fontWeight: 600 }}>
-                  Request a Project Scope &rarr;
-                </Text>
-              </Link>
             </Stack>
           </Stack>
 
@@ -145,32 +115,27 @@ export function Footer({ bg }: { bg?: string }) {
             <Stack gap={rem(10)}>
               <Link href="/order" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Text size="sm" className="footer-link" style={{ color: `${active.accent} !important`, fontWeight: 600 }}>
-                  Request Custom Project Scope &rarr;
+                  Start a Project Scope &rarr;
                 </Text>
               </Link>
               <Link href="/order?track=a" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Text size="sm" className="footer-link">
-                  Journal Article &amp; Chapter Scoping
+                  Journal Article &amp; R&amp;R Scoping
                 </Text>
               </Link>
               <Link href="/order?track=b" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Text size="sm" className="footer-link">
-                  Monograph &amp; Book Proposal Scoping
+                  Book &amp; Handbook Proposal Scoping
                 </Text>
               </Link>
-              <a
-                href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ textDecoration: 'none', color: 'inherit' }}
-              >
+              <Link href="/order?type=grant" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Text size="sm" className="footer-link">
-                  Book a Scoping Call
+                  Grant &amp; Fellowship Scoping
                 </Text>
-              </a>
-              <Link href="/faq" style={{ textDecoration: 'none', color: 'inherit' }}>
+              </Link>
+              <Link href="/consultation" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Text size="sm" className="footer-link">
-                  365-Day Re-Editing Policy
+                  Schedule an Intro Session
                 </Text>
               </Link>
             </Stack>
@@ -188,10 +153,10 @@ export function Footer({ bg }: { bg?: string }) {
             <Stack gap={rem(10)}>
               <Link href="/about" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Text size="sm" className="footer-link">
-                  Our Scholarly Methodology
+                  About ScholarCrafted
                 </Text>
               </Link>
-              <Link href="/about" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Link href="/publication-ethics" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Text size="sm" className="footer-link">
                   Publication Ethics &amp; COPE Standards
                 </Text>

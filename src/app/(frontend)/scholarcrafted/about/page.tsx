@@ -13,57 +13,36 @@ import {
   Group,
   Button,
   useMantineTheme,
-  Avatar,
   Center,
 } from '@mantine/core'
 import { Navbar } from '../_components/Navbar'
 import { Footer } from '../_components/Footer'
 import { EditorialCard, EditorialReveal, ReadingProgressBar } from '../_components/EditorialPrimitives'
 import Link from 'next/link'
-import { IconCheck, IconX, IconArrowRight, IconShieldCheck } from '@tabler/icons-react'
-import { SECTION_SPACING, INNER_WIDTH, READING_WIDTH } from '@/layout'
+import { IconCheck, IconX, IconArrowRight } from '@tabler/icons-react'
+import { SECTION_SPACING } from '@/layout'
 
-const leadership = [
+const leadershipCards = [
   {
-    initials: 'JM',
+    eyebrow: 'FOUNDER & DIRECT PARTNER',
     name: 'Joseph Miseda',
-    role: 'Managing Partner, Editorial & Technical Operations',
-    affiliations: 'Production Architecture · Multi-Contributor Volumes · LaTeX & Publisher Compliance',
-    image: '/images/joseph-miseda.jpg',
-    bio: 'Directs manuscript production pipelines from rough concept and raw drafts to contract-ready proposals and press-compliant volumes. Specializes in multi-author handbook coordination, structural narrative architecture, citation forensics, and back-of-book indexing.',
+    role: 'Editorial & Publication Operations',
+    focus: 'Structural Architecture · Multi-Author Volumes · LaTeX & Publisher Compliance',
+    bio: 'Directs manuscript production workflows from rough concept and early drafts to contract-ready book proposals, peer-reviewed journal submissions, and press-compliant volumes. Specializes in structural clarity, multi-author handbook coordination, citation verification, and back-of-book indexing.',
   },
   {
-    initials: 'EB',
-    name: 'Senior Faculty Editorial Board',
-    role: 'Discipline-Matched Doctoral Specialists',
-    affiliations: 'Ph.D. Peer Reviewers · Routledge, Cognella, Oxford & Q1 Journal Standards',
-    image: '',
-    bio: 'Every engagement is paired with a published doctoral specialist matched to your field and target press. Our editorial bench sets the methodological rigor, peer-review alignment, and scholarly compliance standards across every deliverable.',
+    eyebrow: 'HOW WE OPERATE',
+    name: 'Direct, Boutique Editorial Partnership',
+    role: '100% Human Review · Zero Anonymous Ticket Queues',
+    focus: 'Journal Articles & R&Rs · Books & Handbooks · Grants & Fellowships',
+    bio: 'You work directly with a dedicated editorial partner rather than getting passed through anonymous proofreading queues or automated rewriters. Every edit arrives transparently in Track Changes, calibrated to the standards of your target journal, university press, or funding agency.',
   },
-]
-
-const universities = [
-  { name: 'Yale', logo: '/logos/Yale_University_logo.svg' },
-  { name: 'Princeton', logo: '/logos/Princeton_University-Logo.wine.svg' },
-  { name: 'Stanford', logo: '/logos/stanford-university-logo-svgrepo-com.svg' },
-  { name: 'Oxford', logo: '/logos/university-of-oxford-logo-1.svg' },
-  { name: 'Cambridge', logo: '/logos/University_of_Cambridge-Logo.wine.svg' },
-  { name: 'MIT', logo: '/logos/Massachusetts_Institute_of_Technology-Logo.wine.svg' },
-  { name: 'Columbia', logo: '/logos/cu-header.svg' },
-  { name: 'Duke', logo: '/logos/duke-wordmark-white.svg' },
-  { name: 'Michigan', logo: '/logos/University_of_Michigan-Logo.wine.svg' },
-  { name: 'ANU', logo: '/logos/Australian_National_University-Logo.wine.svg' },
-  { name: 'GCU', logo: '/logos/Grand_Canyon_University-Logo.wine.svg' },
-  { name: 'K-State', logo: '/logos/Kansas_State_University-Logo.wine.svg' },
-  { name: 'Harvard', logo: '/logos/Harvard_University_logo.svg' },
-  { name: 'Johns Hopkins', logo: '/logos/Johns_Hopkins_University-Logo.wine.svg' },
-  { name: 'NCSU', logo: '/logos/North_Carolina_State_University_Athletic_logo.svg' },
 ]
 
 const standards = [
   {
     title: 'COPE Publication Ethics',
-    desc: 'Every engagement follows Committee on Publication Ethics guidelines—zero ghostwriting, full authorship integrity.',
+    desc: 'Every engagement follows Committee on Publication Ethics guidelines — zero ghostwriting, full authorship integrity.',
   },
   {
     title: 'University Press Alignment',
@@ -120,16 +99,16 @@ export default function AboutPage() {
                 fontWeight: 700,
               }}
             >
-              Faculty-directed scholarly production. Built for the finish line.
+              Human-led scholarly production. Built for the finish line.
             </Title>
             <Text size="lg" mt="xl" c="dimmed" lh={1.75} style={{ maxWidth: '62ch' }}>
-              Algorithms can tidy a sentence, but they cannot structure a university press prospectus, herd twenty handbook contributors to a deadline, or navigate a hostile peer-review memo. ScholarCrafted exists to take high-stakes academic work from rough draft to signed contract and published volume.
+              Automated tools can tidy a sentence, but they cannot structure a university press prospectus, guide twenty handbook contributors to a deadline, or organize a clear response to tough peer review. ScholarCrafted exists to lift the structural and production weight off your desk so your scholarship reaches print with your voice intact.
             </Text>
           </Box>
         </Container>
       </Box>
 
-      {/* Leadership */}
+      {/* Studio & Direct Partnership (Clean Typography, Zero Stock Images) */}
       <Box
         component="section"
         py={SECTION_SPACING}
@@ -145,57 +124,47 @@ export default function AboutPage() {
                 c={active.accent}
                 style={{ letterSpacing: '0.18em', textTransform: 'uppercase', fontFamily: 'var(--font-heading-sans), var(--font-sans)' }}
               >
-                LEADERSHIP &amp; STANDARDS
+                WHO YOU WORK WITH
               </Text>
               <Title order={2} mt="xs" style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.75rem, 3.2vw, 2.4rem)', color: active.primary, fontWeight: 600 }}>
-                Led by published faculty and dedicated production operators.
+                Focused, personal editorial execution — built on direct trust.
               </Title>
             </Box>
 
             <SimpleGrid cols={{ base: 1, md: 2 }} spacing={rem(24)}>
-              {leadership.map((leader, idx) => (
-                <EditorialReveal key={leader.name} delay={idx * 80}>
+              {leadershipCards.map((card, idx) => (
+                <EditorialReveal key={card.name} delay={idx * 80}>
                   <EditorialCard
                     p={{ base: rem(28), md: rem(36) }}
                     bg={active.background}
+                    featured={idx === 0}
                     style={{ height: '100%' }}
                   >
-                    <Stack gap="lg" style={{ height: '100%' }}>
-                      <Group gap="lg" align="center" wrap="nowrap">
-                        <Avatar
-                          src={leader.image}
-                          alt={leader.name}
-                          size={76}
-                          radius={0}
-                          style={{
-                            border: `1px solid ${active.primary}18`,
-                            backgroundColor: active.surface,
-                            color: active.primary,
-                            fontFamily: 'var(--font-serif)',
-                            fontWeight: 700,
-                            fontSize: rem(20),
-                            flexShrink: 0,
-                          }}
+                    <Stack gap="md" style={{ height: '100%' }}>
+                      <Box>
+                        <Text
+                          size="xs"
+                          fw={700}
+                          c={active.accent}
+                          style={{ letterSpacing: '0.14em', textTransform: 'uppercase', fontFamily: 'var(--font-heading-sans), var(--font-sans)' }}
                         >
-                          {leader.initials}
-                        </Avatar>
-                        <Box>
-                          <Title order={3} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(21), fontWeight: 600, color: active.primary }}>
-                            {leader.name}
-                          </Title>
-                          <Text size="xs" fw={700} c={active.accent} mt={rem(2)} style={{ letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                            {leader.role}
-                          </Text>
-                          <Text size="xs" c="dimmed" mt={rem(4)}>
-                            {leader.affiliations}
-                          </Text>
-                        </Box>
-                      </Group>
+                          {card.eyebrow}
+                        </Text>
+                        <Title order={3} mt={rem(6)} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(22), fontWeight: 600, color: active.primary }}>
+                          {card.name}
+                        </Title>
+                        <Text size="xs" fw={700} c={active.primary} mt={rem(4)} style={{ opacity: 0.78, letterSpacing: '0.04em' }}>
+                          {card.role}
+                        </Text>
+                        <Text size="xs" c="dimmed" mt={rem(4)}>
+                          {card.focus}
+                        </Text>
+                      </Box>
 
                       <Divider color={`${active.primary}10`} />
 
                       <Text size="sm" c="dimmed" lh={1.75}>
-                        {leader.bio}
+                        {card.bio}
                       </Text>
                     </Stack>
                   </EditorialCard>
@@ -224,7 +193,7 @@ export default function AboutPage() {
                 mt="xs"
                 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.4rem)', color: active.primary, fontFamily: 'var(--font-serif)', fontWeight: 600 }}
               >
-                A clear, milestone-driven process from brief to press.
+                A clear, milestone-driven process from brief to submission.
               </Title>
             </Box>
 
@@ -233,17 +202,17 @@ export default function AboutPage() {
                 {
                   num: '01',
                   title: 'Diagnostic & Scoping (24h)',
-                  desc: 'We review your draft, target press or journal guidelines, and timeline—then return an itemized milestone roadmap within 24 hours.',
+                  desc: 'We review your draft, target press or journal guidelines, and timeline — then return a clear milestone roadmap within 24 hours.',
                 },
                 {
                   num: '02',
-                  title: 'Architecture & Production',
-                  desc: 'Whether extracting a journal argument, building a press prospectus, or coordinating 20 handbook authors, every deliverable moves on a fixed schedule.',
+                  title: 'Editorial & Production Passes',
+                  desc: 'Whether tightening a journal argument, shaping a press prospectus, or coordinating 20 handbook authors, every deliverable moves on a fixed schedule.',
                 },
                 {
                   num: '03',
                   title: 'Compliance & Revision Coverage',
-                  desc: 'Files arrive press-ready with an Editorial Compliance Certificate—backed by 365 days of secondary passes for reviewer or committee memos.',
+                  desc: 'Files arrive submission-ready with transparent Track Changes — backed by 365 days of follow-up passes when reviewers or editors respond.',
                 },
               ].map((step, i) => (
                 <EditorialReveal key={step.num} delay={i * 70}>
@@ -298,7 +267,7 @@ export default function AboutPage() {
                     </Title>
                   </Group>
                   <Text size="sm" c="dimmed" lh={1.75}>
-                    We provide developmental manuscript architecture, university press proposal structuring, multi-contributor handbook coordination, R&amp;R response matrices, citation forensics, and press-compliant formatting—always transparent and aligned with university and publisher guidelines.
+                    We provide developmental manuscript architecture, university press proposal structuring, multi-contributor handbook coordination, R&amp;R response matrices, citation verification, and press-compliant formatting — always transparent and aligned with university and publisher guidelines.
                   </Text>
                 </EditorialCard>
               </EditorialReveal>
@@ -378,12 +347,7 @@ export default function AboutPage() {
                     Start a Project
                   </Button>
                 </Link>
-                <a
-                  href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: 'none' }}
-                >
+                <Link href="/consultation" style={{ textDecoration: 'none' }}>
                   <Button
                     size="md"
                     variant="outline"
@@ -391,49 +355,13 @@ export default function AboutPage() {
                     radius={0}
                     style={{ borderColor: `${active.primary}35`, color: active.primary, fontWeight: 600, height: rem(48) }}
                   >
-                    Book a Scoping Call
+                    Schedule an Intro Session
                   </Button>
-                </a>
+                </Link>
               </Group>
             </Center>
           </Stack>
         </Container>
-      </Box>
-
-      {/* University Logo Marquee */}
-      <Box component="section" className="dark-scholar-section" py={rem(88)} bg={active.primary}>
-        <Container size={1200}>
-          <Stack gap="xl" align="center" mb="xl">
-            <Box style={{ textAlign: 'center' }}>
-              <Title order={3} style={{ fontSize: rem(26), color: active.background, fontFamily: 'var(--font-serif)' }}>
-                Trusted by Scholars &amp; Faculty Across Leading Institutions
-              </Title>
-            </Box>
-          </Stack>
-        </Container>
-
-        <Box style={{ width: '100%', overflow: 'hidden' }}>
-          <div className="marquee-container">
-            <div className="marquee-content">
-              {universities.map((uni, idx) => (
-                <img
-                  key={`uni-1-${idx}`}
-                  src={uni.logo}
-                  alt={uni.name}
-                  className="university-logo-img"
-                />
-              ))}
-              {universities.map((uni, idx) => (
-                <img
-                  key={`uni-2-${idx}`}
-                  src={uni.logo}
-                  alt={uni.name}
-                  className="university-logo-img"
-                />
-              ))}
-            </div>
-          </div>
-        </Box>
       </Box>
 
       <Footer />
