@@ -22,22 +22,14 @@ import Link from 'next/link'
 import { IconCheck, IconX, IconArrowRight } from '@tabler/icons-react'
 import { SECTION_SPACING } from '@/layout'
 
-const leadershipCards = [
-  {
-    eyebrow: 'FOUNDER & DIRECT PARTNER',
-    name: 'Joseph Miseda',
-    role: 'Editorial & Publication Operations',
-    focus: 'Structural Architecture · Multi-Author Volumes · LaTeX & Publisher Compliance',
-    bio: 'Directs manuscript production workflows from rough concept and early drafts to contract-ready book proposals, peer-reviewed journal submissions, and press-compliant volumes. Specializes in structural clarity, multi-author handbook coordination, citation verification, and back-of-book indexing.',
-  },
-  {
-    eyebrow: 'HOW WE OPERATE',
-    name: 'Direct, Boutique Editorial Partnership',
-    role: '100% Human Review · Zero Anonymous Ticket Queues',
-    focus: 'Journal Articles & R&Rs · Books & Handbooks · Grants & Fellowships',
-    bio: 'You work directly with a dedicated editorial partner rather than getting passed through anonymous proofreading queues or automated rewriters. Every edit arrives transparently in Track Changes, calibrated to the standards of your target journal, university press, or funding agency.',
-  },
-]
+const founderProfile = {
+  eyebrow: 'FOUNDER & DIRECT EDITORIAL PARTNER',
+  name: 'Joseph Miseda',
+  role: 'Editorial & Publication Operations',
+  focus: 'Structural Architecture · Multi-Author Volumes · LaTeX & Publisher Compliance',
+  bio: 'Directs manuscript production workflows from rough concept and early drafts to contract-ready book proposals, peer-reviewed journal submissions, and press-compliant volumes. Specializes in structural clarity, multi-author handbook coordination, citation verification, and back-of-book indexing.',
+  approach: 'You work directly with a dedicated editorial partner rather than anonymous proofreading queues. Every edit arrives transparently in Track Changes, calibrated to the standards of your target journal, university press, or funding agency.',
+}
 
 const standards = [
   {
@@ -131,46 +123,46 @@ export default function AboutPage() {
               </Title>
             </Box>
 
-            <SimpleGrid cols={{ base: 1, md: 2 }} spacing={rem(24)}>
-              {leadershipCards.map((card, idx) => (
-                <EditorialReveal key={card.name} delay={idx * 80}>
-                  <EditorialCard
-                    p={{ base: rem(28), md: rem(36) }}
-                    bg={active.background}
-                    featured={idx === 0}
-                    style={{ height: '100%' }}
-                  >
-                    <Stack gap="md" style={{ height: '100%' }}>
-                      <Box>
-                        <Text
-                          size="xs"
-                          fw={700}
-                          c={active.accent}
-                          style={{ letterSpacing: '0.14em', textTransform: 'uppercase', fontFamily: 'var(--font-heading-sans), var(--font-sans)' }}
-                        >
-                          {card.eyebrow}
-                        </Text>
-                        <Title order={3} mt={rem(6)} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(22), fontWeight: 600, color: active.primary }}>
-                          {card.name}
-                        </Title>
-                        <Text size="xs" fw={700} c={active.primary} mt={rem(4)} style={{ opacity: 0.78, letterSpacing: '0.04em' }}>
-                          {card.role}
-                        </Text>
-                        <Text size="xs" c="dimmed" mt={rem(4)}>
-                          {card.focus}
-                        </Text>
-                      </Box>
-
-                      <Divider color={`${active.primary}10`} />
-
-                      <Text size="sm" c="dimmed" lh={1.75}>
-                        {card.bio}
+            <Box style={{ maxWidth: 820 }}>
+              <EditorialReveal delay={0}>
+                <EditorialCard
+                  p={{ base: rem(28), md: rem(40) }}
+                  bg={active.background}
+                  featured
+                >
+                  <Stack gap="md">
+                    <Box>
+                      <Text
+                        size="xs"
+                        fw={700}
+                        c={active.accent}
+                        style={{ letterSpacing: '0.14em', textTransform: 'uppercase', fontFamily: 'var(--font-heading-sans), var(--font-sans)' }}
+                      >
+                        {founderProfile.eyebrow}
                       </Text>
-                    </Stack>
-                  </EditorialCard>
-                </EditorialReveal>
-              ))}
-            </SimpleGrid>
+                      <Title order={3} mt={rem(6)} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(24), fontWeight: 600, color: active.primary }}>
+                        {founderProfile.name}
+                      </Title>
+                      <Text size="xs" fw={700} c={active.primary} mt={rem(4)} style={{ opacity: 0.78, letterSpacing: '0.04em' }}>
+                        {founderProfile.role}
+                      </Text>
+                      <Text size="xs" c="dimmed" mt={rem(4)}>
+                        {founderProfile.focus}
+                      </Text>
+                    </Box>
+
+                    <Divider color={`${active.primary}10`} />
+
+                    <Text size="sm" c="dimmed" lh={1.75}>
+                      {founderProfile.bio}
+                    </Text>
+                    <Text size="sm" c={active.primary} lh={1.75} style={{ opacity: 0.9 }}>
+                      {founderProfile.approach}
+                    </Text>
+                  </Stack>
+                </EditorialCard>
+              </EditorialReveal>
+            </Box>
           </Stack>
         </Container>
       </Box>

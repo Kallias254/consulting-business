@@ -99,7 +99,7 @@ export default function PublicationEthicsPage() {
               </Title>
               <Stack gap="sm">
                 <Text size="lg" lh={1.8} c="dimmed">
-                  ScholarCrafted is committed to upholding the highest standards of publication ethics across every service we offer. As a faculty-led post-draft execution firm, we understand the weight of scholarly publishing and the responsibility that comes with supporting researchers through the publication process.
+                  ScholarCrafted is committed to upholding the highest standards of publication ethics across every service we offer. As an independent academic editorial and production studio, we understand the weight of scholarly publishing and the responsibility that comes with supporting researchers through the publication process.
                 </Text>
                 <Text size="lg" lh={1.8} c="dimmed">
                   We align our practices with the guidelines set forth by the Committee on Publication Ethics (COPE), the International Committee of Medical Journal Editors (ICMJE), and the European Association of Science Editors (EASE). These frameworks inform every editorial decision we make.

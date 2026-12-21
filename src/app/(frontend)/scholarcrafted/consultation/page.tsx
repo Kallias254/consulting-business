@@ -60,7 +60,7 @@ function ConsultationPageContent() {
               Schedule an Intro Session
             </Title>
             <Text size="md" c="dimmed" lh={1.7} style={{ maxWidth: '58ch' }}>
-              A relaxed conversation to talk through what you&apos;re working on, your timeline, and the kind of editorial support you&apos;re looking for. No prep or commitment needed.
+              A brief conversation to talk through what you&apos;re working on, your timeline, and the kind of editorial support you&apos;re looking for. No prep or commitment needed.
             </Text>
           </Stack>
 
@@ -89,7 +89,7 @@ function ConsultationPageContent() {
                       </Text>
                     </Group>
                     <Text size="xs" c="dimmed" lh={1.6}>
-                      Every manuscript is scoped against peer-review and university press criteria (Routledge, Cognella, Oxford, Cambridge, and Q1 journals) with a matched doctoral specialist, never an automated summary.
+                      Every manuscript is scoped against peer-review and university press criteria (Routledge, Cognella, Oxford, Cambridge, and Q1 journals) with direct editorial review.
                     </Text>
 
                     <Divider color={`${active.primary}10`} />
@@ -129,7 +129,7 @@ function ConsultationPageContent() {
                           <IconCalendarEvent size={16} color={active.accent} />
                         </Box>
                         <Stack gap={2}>
-                          <Text size="sm" fw={600} c={active.primary}>Relaxed Intro Conversation</Text>
+                          <Text size="sm" fw={600} c={active.primary}>Direct Intro Conversation</Text>
                           <Text size="xs" c="dimmed" lh={1.5}>
                             Not a sales pitch. Share where your manuscript is right now, and leave with a clear sense of options and next steps.
                           </Text>

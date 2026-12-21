@@ -24,7 +24,6 @@ import {
   IconArrowRight,
   IconChevronRight,
   IconCheck,
-  IconClock24,
   IconShieldCheck,
   IconEdit,
   IconLock,
@@ -48,7 +47,7 @@ const homeFaqs = [
   },
   {
     q: 'How do we get started if my draft or book idea is still rough?',
-    a: 'You do not need a polished draft to reach out. Share where the project stands (rough chapter count, word count, target journal/press/funder, and deadline) or schedule a relaxed Intro Session. Within 24 hours, you receive a clear milestone plan with exact deliverables, timeline, and pricing.',
+    a: 'You do not need a polished draft to reach out. Share where the project stands (rough chapter count, word count, target journal/press/funder, and deadline) or schedule an Intro Session. Within 24 hours, you receive a clear milestone plan with exact deliverables, timeline, and pricing.',
   },
   {
     q: 'What is your typical turnaround time, and can you meet tight deadlines?',
@@ -159,7 +158,7 @@ function ThreeOutcomeTracksSection({ active }: { active: Record<string, string> 
     {
       eyebrow: 'TRACK 01 · JOURNALS',
       title: 'Journal Articles & R&R Strategy',
-      desc: 'For researchers and faculty preparing peer-reviewed submissions or navigating major revisions with calm precision.',
+      desc: 'For researchers and faculty preparing peer-reviewed submissions or navigating major revisions.',
       features: [
         'Sharp contribution framing & dissertation-to-article extraction',
         'Target journal Aims & Scope alignment & cover memos',
@@ -360,7 +359,7 @@ function FacultyScopingBanner({ active }: { active: Record<string, string> }) {
     <Box
       id="project-scoping"
       component="section"
-      py={{ base: rem(60), md: rem(80) }}
+      py={{ base: rem(56), md: rem(76) }}
       bg={active.primary}
       style={{ position: 'relative', overflow: 'hidden' }}
       data-dark-bg="true"
@@ -374,121 +373,86 @@ function FacultyScopingBanner({ active }: { active: Record<string, string> }) {
         }}
       />
       <Container size={1240} px={{ base: 'md', sm: 'xl' }} style={{ position: 'relative', zIndex: 1 }}>
-        <SimpleGrid cols={{ base: 1, md: 2 }} spacing={{ base: rem(32), md: rem(60) }} style={{ alignItems: 'center' }}>
-          <Stack gap="lg">
+        <SimpleGrid cols={{ base: 1, md: 12 }} spacing={{ base: rem(28), md: rem(48) }} style={{ alignItems: 'center' }}>
+          <Stack gap="md" style={{ gridColumn: 'span 7' }} className="scoping-left">
+            <Text
+              size="xs"
+              fw={700}
+              style={{
+                color: active.accent,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+              }}
+            >
+              CLEAR SCOPE BEFORE YOU COMMIT
+            </Text>
             <Title
               order={2}
               style={{
                 fontFamily: 'var(--font-serif)',
-                fontSize: 'clamp(1.75rem, 3vw, 2.3rem)',
+                fontSize: 'clamp(1.75rem, 3vw, 2.35rem)',
                 color: '#ffffff',
                 fontWeight: 700,
                 lineHeight: 1.15,
                 letterSpacing: '-0.02em',
               }}
             >
-              A clear milestone plan within 24 hours.
+              Know the scope, timeline, and fee within 24 hours.
             </Title>
-
-            <Text size="sm" style={{ color: 'rgba(255,255,255,0.8)' }} lh={1.7}>
-              Share your manuscript, book concept, or contributor count — or start with a relaxed Intro Session. You&rsquo;ll get back a straightforward schedule and fixed scope with zero pressure.
+            <Text size="sm" style={{ color: 'rgba(255,255,255,0.82)', maxWidth: '56ch' }} lh={1.75}>
+              Share your manuscript, book concept, or deadline and receive a single fixed-fee proposal with confirmed delivery dates — W-9 and institutional grant invoicing ready.
             </Text>
-
-            <Stack gap={rem(8)}>
-              {[
-                'Confirmed delivery schedule tailored to your submission window',
-                'Aligned with university press, Q1/Q2 journal, and agency guidelines',
-                '365-day revision coverage when editors or reviewers respond',
-              ].map((item, idx) => (
-                <Group key={idx} gap="xs" align="flex-start" wrap="nowrap">
-                  <IconCheck size={15} color={active.accent} style={{ flexShrink: 0, marginTop: rem(3) }} />
-                  <Text size="xs" lh={1.5} style={{ color: 'rgba(255,255,255,0.88)' }}>
-                    {item}
-                  </Text>
-                </Group>
-              ))}
-            </Stack>
           </Stack>
 
-          <Box
-            p={{ base: rem(28), sm: rem(36) }}
-            style={{
-              backgroundColor: 'rgba(255,255,255,0.06)',
-              border: '1px solid rgba(255,255,255,0.12)',
-              backdropFilter: 'blur(8px)',
-              textAlign: 'center',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: rem(16),
-            }}
-          >
-            <Box
-              style={{
-                width: rem(60),
-                height: rem(60),
-                borderRadius: '50%',
-                backgroundColor: `${active.accent}22`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <IconClock24 size={26} color={active.accent} />
-            </Box>
-            <Text
-              style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: rem(26),
-                fontWeight: 700,
-                color: '#ffffff',
-                lineHeight: 1.2,
-              }}
-            >
-              Fixed Milestone Pricing
+          <Stack gap="sm" style={{ gridColumn: 'span 5' }} className="scoping-right">
+            <Link href="/order" style={{ textDecoration: 'none', width: '100%' }}>
+              <Button
+                fullWidth
+                size="md"
+                radius={0}
+                rightSection={<IconArrowRight size={16} />}
+                style={{
+                  backgroundColor: active.accent,
+                  color: '#ffffff',
+                  fontWeight: 700,
+                  height: rem(50),
+                  fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                Request a Project Scope
+              </Button>
+            </Link>
+            <Link href="/consultation" style={{ textDecoration: 'none', width: '100%' }}>
+              <Button
+                fullWidth
+                size="md"
+                radius={0}
+                variant="outline"
+                style={{
+                  borderColor: 'rgba(255,255,255,0.34)',
+                  color: '#ffffff',
+                  fontWeight: 600,
+                  height: rem(48),
+                  fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                Schedule an Intro Session
+              </Button>
+            </Link>
+            <Text size="xs" ta="center" mt={rem(4)} style={{ color: 'rgba(255,255,255,0.68)', letterSpacing: '0.03em' }}>
+              50/50 milestone terms &middot; 365-day revision coverage
             </Text>
-            <Text size="xs" lh={1.6} style={{ maxWidth: 320, color: 'rgba(255,255,255,0.74)' }}>
-              Upfront, deliverable-based pricing built around your project — W-9 and institutional grant invoicing ready.
-            </Text>
-            <Stack gap="xs" style={{ width: '100%' }}>
-              <Link href="/order" style={{ textDecoration: 'none', width: '100%' }}>
-                <Button
-                  fullWidth
-                  size="md"
-                  radius={0}
-                  rightSection={<IconArrowRight size={16} />}
-                  style={{
-                    backgroundColor: active.accent,
-                    color: '#ffffff',
-                    fontWeight: 700,
-                    height: rem(48),
-                    fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-                    letterSpacing: '0.04em',
-                  }}
-                >
-                  Start a Project
-                </Button>
-              </Link>
-              <Link href="/consultation" style={{ textDecoration: 'none', width: '100%' }}>
-                <Button
-                  fullWidth
-                  size="sm"
-                  radius={0}
-                  variant="subtle"
-                  style={{
-                    color: 'rgba(255,255,255,0.85)',
-                    fontWeight: 600,
-                    fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-                  }}
-                >
-                  Or schedule a relaxed Intro Session &rarr;
-                </Button>
-              </Link>
-            </Stack>
-          </Box>
+          </Stack>
         </SimpleGrid>
       </Container>
+      <style>{`
+        @media (max-width: 62em) {
+          .scoping-left, .scoping-right { grid-column: span 1 !important; }
+        }
+      `}</style>
     </Box>
   )
 }
@@ -500,22 +464,22 @@ function HowWeWorkSection({ active }: { active: Record<string, string> }) {
     {
       num: '01',
       title: 'Share Where Things Stand',
-      desc: 'Send your draft, proposal, or goals — or start with a calm Intro Session. No polished outline or pre-formatting required.',
+      desc: 'Send your draft, proposal, or goals — or start with an Intro Session. No polished outline or pre-formatting required.',
     },
     {
       num: '02',
-      title: 'Clear 24-Hour Milestone Plan',
-      desc: 'Receive a straightforward scope, timeline, and fixed milestone pricing matched to your target journal, press, or funder.',
+      title: 'Fixed 24-Hour Milestone Plan',
+      desc: 'Receive a straightforward scope, timeline, and fixed fee matched to your target journal, press, or funder.',
     },
     {
       num: '03',
-      title: 'Human Editorial & Production Passes',
-      desc: 'Deep structural clarity, prose calibration, citation verification, or contributor coordination — every edit transparent in Track Changes.',
+      title: 'Editorial & Production Passes',
+      desc: 'Structural clarity, prose calibration, citation verification, or contributor coordination — every edit tracked transparently in Word or LaTeX.',
     },
     {
       num: '04',
       title: 'Submission-Ready Delivery & Follow-Through',
-      desc: 'Clean final files ready for print, review, or submission — backed by 365-day revision support when editors or reviewers respond.',
+      desc: 'Clean final files ready for print, review, or submission — backed by 365-day revision coverage when editors or reviewers respond.',
     },
   ]
 
@@ -553,10 +517,10 @@ function HowWeWorkSection({ active }: { active: Record<string, string> }) {
                 letterSpacing: '-0.02em',
               }}
             >
-              Four steady stages from rough draft to submission-ready.
+              Four clear stages from draft to submission-ready.
             </Title>
             <Text size="md" mt="md" c="dimmed" lh={1.75} style={{ maxWidth: '66ch' }}>
-              We don&rsquo;t treat your scholarship like transactional proofreading. Whether you&rsquo;re preparing a journal article, a press book or edited handbook, or a grant packet, every engagement moves through the same calm, transparent rhythm.
+              You work directly with a dedicated editorial partner — never bounced through anonymous proofreading queues. Every edit arrives transparently in Track Changes, calibrated to the standards of your target journal, university press, or funding agency.
             </Text>
           </Box>
 
@@ -624,7 +588,7 @@ function AcademicStandardsBar({ active }: { active: Record<string, string> }) {
       <Container size={1340} px={{ base: 'md', sm: 'xl' }}>
         <SimpleGrid cols={{ base: 2, sm: 4 }} spacing={{ base: 'lg', md: 'xl' }}>
           {[
-            { val: '100% Human', label: 'Direct Editorial Review · Zero AI Rewrites' },
+            { val: 'Direct Editing', label: 'Dedicated Partner · Word & LaTeX Track Changes' },
             { val: '24 Hours', label: 'Clear Fixed Milestone Proposal' },
             { val: 'Strict NDA', label: 'Confidential & Author-Owned Voice' },
             { val: '3 Lanes', label: 'Journals · Books & Handbooks · Grants' },
@@ -926,8 +890,8 @@ function EditorialStandardsSection({ active }: { active: Record<string, string> 
     },
     {
       icon: IconShieldCheck,
-      title: '100% Human, Zero Ghostwriting',
-      desc: 'Strict academic ethics with zero generic AI rewrites. You work with a dedicated human editorial partner who reads for logic, rhetoric, and reviewer expectations.',
+      title: 'COPE-Aligned, Zero Ghostwriting',
+      desc: 'Strict academic ethics with full author ownership. Every recommendation sharpens logic, rhetoric, and formatting while the research remains yours.',
     },
     {
       icon: IconLock,
@@ -978,13 +942,13 @@ function EditorialStandardsSection({ active }: { active: Record<string, string> 
                   letterSpacing: '-0.02em',
                 }}
               >
-                Direct, human editorial partnership — without agency friction.
+                Direct editorial partnership — without agency friction.
               </Title>
             </Stack>
 
             <Stack gap="md">
               <Text size="md" c="dimmed" lh={1.75}>
-                You shouldn&rsquo;t have to hand years of research to an anonymous proofreading queue or gamble on automated tools. ScholarCrafted is a focused, boutique editorial and production studio built to lift the structural and formatting weight off your desk so you can publish with confidence.
+                You shouldn&rsquo;t have to hand years of research to an anonymous proofreading queue. ScholarCrafted is a focused editorial and production studio built to lift the structural and formatting weight off your desk so you can publish with confidence.
               </Text>
 
               <Group gap="md">
@@ -1173,7 +1137,7 @@ export default function ScholarCraftedLanding() {
                 </Title>
 
                 <p style={{ margin: 0, fontSize: 'clamp(0.95rem, 1.8vw, 1.1rem)', lineHeight: 1.7, color: 'rgba(255,255,255,0.84)', maxWidth: '56ch' }}>
-                  Calm, human editorial and production support for journal articles, R&amp;R revisions, academic books, edited handbooks, and research grants — keeping your argument and voice unmistakably yours.
+                  Editorial and production support for journal articles, R&amp;R revisions, academic books, edited handbooks, and research grants — keeping your argument and voice unmistakably yours.
                 </p>
 
                 <Group gap={rem(12)} className="hero-btn-group">

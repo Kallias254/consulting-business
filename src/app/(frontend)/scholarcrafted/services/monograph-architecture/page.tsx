@@ -186,95 +186,8 @@ export default function MonographArchitecturePage() {
         </Container>
       </Box>
 
-      {/* ── Illustrative Deliverable Preview: Press Proposal & Handbook Production Sheet ── */}
-      <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>
-        <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
-          <Stack gap={rem(32)}>
-            <Box style={{ maxWidth: 780 }}>
-              <Text size="xs" fw={700} c={active.accent} style={{ letterSpacing: '0.18em', textTransform: 'uppercase' }}>
-                ILLUSTRATIVE DELIVERABLE FORMAT
-              </Text>
-              <Title order={2} mt="xs" style={{ fontFamily: 'var(--font-serif)', fontSize: rem(30), color: active.primary, fontWeight: 600 }}>
-                How we keep a book proposal or 20-author volume cleanly organized.
-              </Title>
-              <Text size="sm" c="dimmed" mt="sm" lh={1.7}>
-                Every chapter, contributor file, and press requirement is tracked in a single production roadmap so nothing stalls before contract or galley sign-off.
-              </Text>
-            </Box>
-
-            <Box
-              bg={active.background}
-              style={{
-                border: `1px solid ${active.primary}16`,
-                borderTop: `3px solid ${active.accent}`,
-                overflow: 'hidden',
-              }}
-            >
-              <Box px={{ base: rem(16), md: rem(24) }} py={rem(12)} bg={active.primary}>
-                <Group justify="space-between" align="center" wrap="wrap" gap="xs">
-                  <Text size="xs" fw={700} style={{ color: '#ffffff', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                    Book &amp; Edited Volume Production Tracker &middot; Anonymized Sample
-                  </Text>
-                  <Text size="xs" style={{ color: 'rgba(255,255,255,0.72)' }}>
-                    Routledge / Cognella / University Press Spec Ready
-                  </Text>
-                </Group>
-              </Box>
-
-              {[
-                {
-                  unit: 'Acquisition Prospectus',
-                  scope: 'Book rationale, 6-title competitive matrix, course-adoption positioning & annotated chapter-by-chapter synopses.',
-                  check: 'Formatted to press proposal template',
-                },
-                {
-                  unit: 'Edited Volume · Ch. 1–18 Sync',
-                  scope: 'Unified heading hierarchy, Chicago 17th citations, cross-chapter terminology sheet, and contributor deadline tracking.',
-                  check: 'Zero style drift across contributors',
-                },
-                {
-                  unit: 'Pre-Press · Index & Galleys',
-                  scope: 'Two-level subject & author index (Cindex/SKY Index) plus final PDF galley proof check for tables, widows & pagination.',
-                  check: 'Press-ready production handoff',
-                },
-              ].map((row, idx, arr) => (
-                <SimpleGrid
-                  key={row.unit}
-                  cols={{ base: 1, md: 3 }}
-                  spacing={{ base: 'sm', md: 'lg' }}
-                  px={{ base: rem(16), md: rem(24) }}
-                  py={{ base: rem(16), md: rem(20) }}
-                  style={{
-                    borderBottom: idx < arr.length - 1 ? `1px solid ${active.primary}12` : undefined,
-                  }}
-                >
-                  <Box>
-                    <Text size="xs" fw={700} c={active.accent} style={{ letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                      {row.unit}
-                    </Text>
-                  </Box>
-                  <Box>
-                    <Text size="xs" c={active.primary} lh={1.6} style={{ opacity: 0.9 }}>
-                      {row.scope}
-                    </Text>
-                  </Box>
-                  <Box>
-                    <Group gap="xs" align="center" wrap="nowrap">
-                      <IconCheck size={14} color={active.accent} style={{ flexShrink: 0 }} />
-                      <Text size="xs" c="dimmed" fw={600}>
-                        {row.check}
-                      </Text>
-                    </Group>
-                  </Box>
-                </SimpleGrid>
-              ))}
-            </Box>
-          </Stack>
-        </Container>
-      </Box>
-
       {/* ── Standard Quality Commitments ── */}
-      <Box component="section" py={SECTION_SPACING} bg={active.background} style={{ borderTop: `1px solid ${active.primary}12` }}>
+      <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>
         <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
           <Stack gap={rem(40)}>
             <Box style={{ maxWidth: 760 }}>
@@ -305,7 +218,7 @@ export default function MonographArchitecturePage() {
                 },
               ].map((feat, i) => (
                 <EditorialReveal key={i} delay={i * 60}>
-                  <EditorialCard p={{ base: rem(24), md: rem(28) }} bg={active.surface} style={{ height: '100%' }}>
+                  <EditorialCard p={{ base: rem(24), md: rem(28) }} bg={active.background} style={{ height: '100%' }}>
                     <Box mb="md">{feat.icon}</Box>
                     <Text fw={700} size="sm" c={active.primary} mb={rem(6)}>
                       {feat.title}

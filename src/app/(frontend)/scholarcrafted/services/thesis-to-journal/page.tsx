@@ -208,107 +208,8 @@ export default function ThesisToJournalPage() {
         </Container>
       </Box>
 
-      {/* ── Illustrative Deliverable Preview: R&R Response Matrix ── */}
-      <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>
-        <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
-          <Stack gap={rem(32)}>
-            <Box style={{ maxWidth: 780 }}>
-              <Text size="xs" fw={700} c={active.accent} style={{ letterSpacing: '0.18em', textTransform: 'uppercase' }}>
-                ILLUSTRATIVE DELIVERABLE FORMAT
-              </Text>
-              <Title order={2} mt="xs" style={{ fontFamily: 'var(--font-serif)', fontSize: rem(30), color: active.primary, fontWeight: 600 }}>
-                What a clean R&amp;R Reviewer Response Matrix looks like.
-              </Title>
-              <Text size="sm" c="dimmed" mt="sm" lh={1.7}>
-                Instead of scattering defensive paragraphs in an email, every reviewer concern is mapped to a calm, verifiable response and exact tracked revision in your manuscript.
-              </Text>
-            </Box>
-
-            <Box
-              bg={active.background}
-              style={{
-                border: `1px solid ${active.primary}16`,
-                borderTop: `3px solid ${active.accent}`,
-                overflow: 'hidden',
-              }}
-            >
-              <Box px={{ base: rem(16), md: rem(24) }} py={rem(12)} bg={active.primary}>
-                <Group justify="space-between" align="center" wrap="wrap" gap="xs">
-                  <Text size="xs" fw={700} style={{ color: '#ffffff', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                    Reviewer Response Matrix &middot; Anonymized Sample
-                  </Text>
-                  <Text size="xs" style={{ color: 'rgba(255,255,255,0.72)' }}>
-                    Delivered as editable Word (.docx) + synced Track Changes
-                  </Text>
-                </Group>
-              </Box>
-
-              {[
-                {
-                  ref: 'Reviewer 1 · Major #1',
-                  comment: '“The literature review reads like a dissertation survey rather than positioning the paper’s core theoretical tension.”',
-                  response: 'Condensed 1,400 words of background summary into three focused debate threads leading directly to the central research question.',
-                  location: 'Sec. 2, pp. 4–6 (Tracked)',
-                },
-                {
-                  ref: 'Reviewer 2 · Methods #2',
-                  comment: '“Clarify why the longitudinal subset excludes 2020–2021 observations and note potential selection bias.”',
-                  response: 'Added explicit exclusion criteria and a concise robustness paragraph explaining sensitivity bounds without overclaiming.',
-                  location: 'Sec. 3.2, p. 11 & Table 2',
-                },
-                {
-                  ref: 'Editorial Office · Style',
-                  comment: '“Reference list mixes APA 6th/7th formats; several DOIs are missing or broken.”',
-                  response: 'Audited all 64 citations against CrossRef, standardized to journal house style, and verified every active DOI link.',
-                  location: 'References, pp. 24–28',
-                },
-              ].map((row, idx, arr) => (
-                <SimpleGrid
-                  key={row.ref}
-                  cols={{ base: 1, md: 3 }}
-                  spacing={{ base: 'sm', md: 'lg' }}
-                  px={{ base: rem(16), md: rem(24) }}
-                  py={{ base: rem(16), md: rem(20) }}
-                  style={{
-                    borderBottom: idx < arr.length - 1 ? `1px solid ${active.primary}12` : undefined,
-                  }}
-                >
-                  <Box>
-                    <Text size="xs" fw={700} c={active.accent} mb={rem(4)} style={{ letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                      {row.ref}
-                    </Text>
-                    <Text size="xs" fs="italic" c="dimmed" lh={1.6}>
-                      {row.comment}
-                    </Text>
-                  </Box>
-                  <Box>
-                    <Text size="xs" fw={700} c={active.primary} mb={rem(4)}>
-                      Author Revision &amp; Diplomatic Rationale
-                    </Text>
-                    <Text size="xs" c={active.primary} lh={1.6} style={{ opacity: 0.88 }}>
-                      {row.response}
-                    </Text>
-                  </Box>
-                  <Box>
-                    <Text size="xs" fw={700} c={active.primary} mb={rem(4)}>
-                      Verified Manuscript Location
-                    </Text>
-                    <Group gap="xs" align="center" wrap="nowrap">
-                      <IconCheck size={14} color={active.accent} style={{ flexShrink: 0 }} />
-                      <Text size="xs" c="dimmed" fw={600}>
-                        {row.location}
-                      </Text>
-                    </Group>
-                  </Box>
-                </SimpleGrid>
-              ))}
-            </Box>
-          </Stack>
-        </Container>
-      </Box>
-
       {/* ── Standard Quality Commitments ── */}
-      <Box component="section" py={SECTION_SPACING} bg={active.background} style={{ borderTop: `1px solid ${active.primary}12` }}>
+      <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>
         <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
           <Stack gap={rem(40)}>
             <Box style={{ maxWidth: 760 }}>
@@ -339,7 +240,7 @@ export default function ThesisToJournalPage() {
                 },
               ].map((feat, i) => (
                 <EditorialReveal key={i} delay={i * 60}>
-                  <EditorialCard p={{ base: rem(24), md: rem(28) }} bg={active.surface} style={{ height: '100%' }}>
+                  <EditorialCard p={{ base: rem(24), md: rem(28) }} bg={active.background} style={{ height: '100%' }}>
                     <Box mb="md">{feat.icon}</Box>
                     <Text fw={700} size="sm" c={active.primary} mb={rem(6)}>
                       {feat.title}
