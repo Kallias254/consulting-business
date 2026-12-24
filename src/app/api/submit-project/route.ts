@@ -74,6 +74,14 @@ export async function POST(req: NextRequest) {
     const clientName = [salutation !== '—' ? salutation : '', firstName, lastName].filter(Boolean).join(' ')
     const serviceLabel = getServiceLabel(service, tier)
     const intentLabel = intent === 'start' ? 'START IMMEDIATELY (Invoice Request)' : 'QUOTE REQUEST'
+    const quoteSheet = buildInternalQuoteCheatSheet({
+      service,
+      serviceLabel,
+      wordCount,
+      hasFile: attachments.length > 0 || Boolean(fileName),
+      clientName: firstName || clientName || 'there',
+      deadline,
+    })
 
     // ── 1. Notify Micah & Joseph with Attached Manuscript ──────────────────────
     const adminNotification = await resend.emails.send({
@@ -125,12 +133,29 @@ export async function POST(req: NextRequest) {
             <p style="font-size: 15px; line-height: 1.7; margin: 0; color: #333;">${instructions}</p>
           </div>` : ''}
 
-          <div style="background: ${intent === 'start' ? '#E65C38' : '#1a1a1a'}; color: #fff; padding: 20px 24px;">
+          <div style="background: ${intent === 'start' ? '#E65C38' : '#1a1a1a'}; color: #fff; padding: 20px 24px; margin-bottom: 24px;">
             <p style="margin: 0; font-size: 14px; line-height: 1.6;">
               ${intent === 'start'
                 ? '⚡ <strong>Client wants to start immediately.</strong> Send 50% deposit invoice within 24 hours. Reply to this email goes directly to the client.'
                 : '📋 <strong>Quote requested.</strong> Send scoped quote within 24 hours. Reply to this email goes directly to the client.'}
             </p>
+          </div>
+
+          <!-- INTERNAL QUOTE CHEAT SHEET (ADMIN ONLY - NEVER SENT TO CLIENT) -->
+          <div style="background: #f4f6f9; border: 2px dashed #475569; padding: 20px 24px; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">
+            <p style="margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #334155;">
+              INTERNAL QUOTE CHEAT SHEET (FOR JOSEPH — DO NOT FORWARD)
+            </p>
+            <p style="margin: 0 0 8px; font-size: 14px; color: #0f172a;">
+              <strong>Benchmarks:</strong> ${quoteSheet.benchmarkSummary}
+            </p>
+            <p style="margin: 0 0 12px; font-size: 13px; color: #334155;">
+              <strong>Suggested Turnaround &amp; Structure:</strong> ${quoteSheet.turnaroundNote}
+            </p>
+            <p style="margin: 0 0 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #475569;">
+              Ready-to-Tweak 24h Reply Draft:
+            </p>
+            <pre style="white-space: pre-wrap; font-family: Georgia, serif; font-size: 13px; line-height: 1.65; background: #ffffff; border: 1px solid #cbd5e1; padding: 14px; margin: 0; color: #1e293b;">${escapeHtml(quoteSheet.replyDraft)}</pre>
           </div>
         </div>
       `,
@@ -243,4 +268,69 @@ function getServiceLabel(service: string, tier: string): string {
   if (!tier || tier === service) return svc
   const t = tierMap[tier] || tier
   return t && t !== svc ? `${svc} — ${t}` : svc
+}
+
+function escapeHtml(str: string): string {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
+function roundToTen(n: number): number {
+  return Math.max(150, Math.round(n / 10) * 10)
+}
+
+function buildInternalQuoteCheatSheet(input: {
+  service: string
+  serviceLabel: string
+  wordCount: string
+  hasFile: boolean
+  clientName: string
+  deadline: string
+}): { benchmarkSummary: string; turnaroundNote: string; replyDraft: string } {
+  const words = Number(String(input.wordCount || '').replace(/[^0-9]/g, '')) || 0
+  const calendly = 'https://calendly.com/misedajoseph-30-minutes-call/discovery-session'
+
+  let benchmarkSummary = ''
+  let turnaroundNote = ''
+
+  if (input.service === 'grant-fellowship') {
+    benchmarkSummary =
+      'Core Project Statement/Narrative: $650–$950 · Full Grant/Fellowship Dossier: $1,500–$2,400'
+    turnaroundNote = '5–7 business days (Core Narrative) or 10–14 days (Full Dossier). 50% deposit / 50% on delivery.'
+  } else if (input.service === 'edited-handbook') {
+    benchmarkSummary =
+      'Proposal & CFP Kit: $480–$750 · Chapter Harmonization: $120–$160/ch (or $0.0425/w for full line edit) · Full Volume Coord (16–20 ch): $2,400–$3,200 (Indexing separate)'
+    turnaroundNote = 'Rolling chapter batches aligned to press schedule. Carve out back-of-book indexing ($3/page) separately at proofs.'
+  } else if (words > 0) {
+    const lineCopy = roundToTen(words * 0.0425)
+    const devEdit = roundToTen(words * 0.065)
+    const sciPro = roundToTen(words * 0.095)
+    const pilotNote =
+      words >= 20000
+        ? ` · Low-friction Pilot option (first ~10k words): $${roundToTen(10000 * 0.0425)}–$${roundToTen(10000 * 0.065)}`
+        : ''
+    benchmarkSummary = `Based on ${words.toLocaleString()} words → Line/Copyediting ($0.0425/w): $${lineCopy.toLocaleString()} · Developmental Editing + Citation Audit ($0.065/w): $${devEdit.toLocaleString()} · Dual-Pass / R&R Pro ($0.095/w): $${sciPro.toLocaleString()}${pilotNote}`
+    turnaroundNote =
+      words <= 10000
+        ? '4–7 business days · Present ONE fixed fee (50/50 split) after inspecting draft quality.'
+        : '7–14 business days (or split into 2 chapter milestones so upfront feels easy).'
+  } else if (input.service === 'book-monograph') {
+    benchmarkSummary =
+      'Press Selection: $280 · Book Proposal Package: $480 · Full Monograph Editing: $0.0425–$0.065/w · Proofs: $350–$600 · Indexing: $3/page'
+    turnaroundNote = '7–10 days for Proposal/Sample Chapter; stage-based milestones for full books.'
+  } else {
+    benchmarkSummary =
+      'Line/Copyediting: $0.0425/w · Developmental Editing + Citation Audit: $0.065/w · Journal Packaging: $320–$560 flat'
+    turnaroundNote = 'Ask for rough word count or 1 sample chapter before locking final flat fee.'
+  }
+
+  const deadlineBit = input.deadline ? ` ahead of your ${input.deadline} target` : ''
+
+  const replyDraft = input.hasFile
+    ? `Hi ${input.clientName},\n\nThank you for sending over your ${input.serviceLabel} brief and attached file. I have reviewed the scope${deadlineBit}.\n\nBased on what you need, I recommend [Line & Copyediting + APA/Style Citation Audit / Developmental Editing] delivered in Microsoft Word Track Changes with margin notes and an editorial summary memo.\n\n- Fixed Project Fee: $[INSERT FEE] (split 50% to initiate, 50% upon delivery)\n- Confirmed Turnaround: [INSERT DAYS] business days\n- Coverage: Includes follow-up alignment pass on our edits under strict NDA (100% COPE-compliant)\n\nIf you'd like to talk through any details first, feel free to grab a relaxed 30-min slot here: ${calendly}\n\nOtherwise, just reply to confirm and I'll send the starter invoice so we can get underway.\n\nWarm regards,\nJoseph\nScholarCrafted Editorial Desk`
+    : `Hi ${input.clientName},\n\nThank you for reaching out regarding your ${input.serviceLabel}${deadlineBit}.\n\nTo give you an exact fixed-fee quote and confirmed turnaround (no guessing), could you reply with either a sample chapter / current draft or a rough word-count estimate? Everything you share is held under strict confidentiality/NDA.\n\nIf you're still in the early planning stage and would rather talk it through live for 20–30 minutes, you can book a relaxed Intro Session directly here: ${calendly}\n\nLooking forward to helping you move this forward cleanly.\n\nWarm regards,\nJoseph\nScholarCrafted Editorial Desk`
+
+  return { benchmarkSummary, turnaroundNote, replyDraft }
 }

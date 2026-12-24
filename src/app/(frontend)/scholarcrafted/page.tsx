@@ -424,7 +424,12 @@ function FacultyScopingBanner({ active }: { active: Record<string, string> }) {
                 Request a Project Scope
               </Button>
             </Link>
-            <Link href="/consultation" style={{ textDecoration: 'none', width: '100%' }}>
+            <a
+              href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: 'none', width: '100%' }}
+            >
               <Button
                 fullWidth
                 size="md"
@@ -441,9 +446,9 @@ function FacultyScopingBanner({ active }: { active: Record<string, string> }) {
               >
                 Schedule an Intro Session
               </Button>
-            </Link>
+            </a>
             <Text size="xs" ta="center" mt={rem(4)} style={{ color: 'rgba(255,255,255,0.68)', letterSpacing: '0.03em' }}>
-              50/50 milestone terms &middot; 365-day revision coverage
+              365-day revision coverage
             </Text>
           </Stack>
         </SimpleGrid>
@@ -952,7 +957,12 @@ function EditorialStandardsSection({ active }: { active: Record<string, string> 
               </Text>
 
               <Group gap="md">
-                <Link href="/consultation" style={{ textDecoration: 'none' }}>
+                <a
+                  href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: 'none' }}
+                >
                   <Button
                     size="md"
                     radius={0}
@@ -970,7 +980,7 @@ function EditorialStandardsSection({ active }: { active: Record<string, string> 
                   >
                     Schedule an Intro Session
                   </Button>
-                </Link>
+                </a>
                 <Link href="/publication-ethics" style={{ textDecoration: 'none' }}>
                   <Text
                     size="xs"
@@ -1162,7 +1172,13 @@ export default function ScholarCraftedLanding() {
                       Start a Project
                     </Button>
                   </Link>
-                  <Link href="/consultation" style={{ textDecoration: 'none' }} className="hero-btn-link">
+                  <a
+                    href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ textDecoration: 'none' }}
+                    className="hero-btn-link"
+                  >
                     <Button
                       size="lg"
                       radius={0}
@@ -1183,7 +1199,7 @@ export default function ScholarCraftedLanding() {
                     >
                       Schedule an Intro Session
                     </Button>
-                  </Link>
+                  </a>
                 </Group>
               </Stack>
             </Box>

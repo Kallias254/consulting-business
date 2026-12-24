@@ -133,11 +133,16 @@ export function Footer({ bg }: { bg?: string }) {
                   Grant &amp; Fellowship Scoping
                 </Text>
               </Link>
-              <Link href="/consultation" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <a
+                href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: 'none', color: 'inherit' }}
+              >
                 <Text size="sm" className="footer-link">
                   Schedule an Intro Session
                 </Text>
-              </Link>
+              </a>
             </Stack>
           </Stack>
 

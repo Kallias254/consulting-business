@@ -339,7 +339,12 @@ export default function AboutPage() {
                     Start a Project
                   </Button>
                 </Link>
-                <Link href="/consultation" style={{ textDecoration: 'none' }}>
+                <a
+                  href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: 'none' }}
+                >
                   <Button
                     size="md"
                     variant="outline"
@@ -349,7 +354,7 @@ export default function AboutPage() {
                   >
                     Schedule an Intro Session
                   </Button>
-                </Link>
+                </a>
               </Group>
             </Center>
           </Stack>

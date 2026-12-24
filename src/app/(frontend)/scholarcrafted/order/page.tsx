@@ -172,7 +172,7 @@ function OrderPageContent() {
   const [email, setEmail] = useState('')
   const [institution, setInstitution] = useState('')
   const [discipline, setDiscipline] = useState<string | null>(DISCIPLINES[0].value)
-  const [wordCount, setWordCount] = useState<number | string>(8000)
+  const [wordCount, setWordCount] = useState<number | string>('')
   const [targetPub, setTargetPub] = useState('')
   const [deadline, setDeadline] = useState('')
   const [instructions, setInstructions] = useState('')
@@ -477,17 +477,16 @@ function OrderPageContent() {
                       {/* Word Count & Target Press */}
                       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
                         <NumberInput
-                          label="Estimated Word Count *"
-                          placeholder="8000"
-                          min={1000}
+                          label="Estimated Word Count (Optional)"
+                          placeholder="e.g. 8,000 (leave blank if early stage)"
+                          min={500}
                           max={300000}
                           step={1000}
-                          required
                           value={wordCount}
                           onChange={setWordCount}
                           radius={0}
                           size="sm"
-                          description="E.g., 7,500 for paper; 75,000 for monograph"
+                          description="Rough estimate is fine — leave blank for proposals or early concepts"
                         />
                         <TextInput
                           label="Target Journal or University Press"
@@ -533,10 +532,24 @@ function OrderPageContent() {
 
                       {/* Optional Call Checkbox */}
                       <Checkbox
-                        label="I would also like to schedule an introductory 15-minute scoping call"
+                        label="I would also like to schedule an introductory 30-minute scoping call"
                         checked={wantCall}
                         onChange={(e) => setWantCall(e.currentTarget.checked)}
-                        styles={{ label: { fontSize: rem(13), color: active.primary } }}
+                        color={active.accent}
+                        iconColor="#ffffff"
+                        radius={0}
+                        size="sm"
+                        styles={{
+                          input: {
+                            borderColor: `${active.primary}45`,
+                            cursor: 'pointer',
+                          },
+                          label: {
+                            fontSize: rem(13),
+                            color: active.primary,
+                            cursor: 'pointer',
+                          },
+                        }}
                       />
 
                       {submitError && (

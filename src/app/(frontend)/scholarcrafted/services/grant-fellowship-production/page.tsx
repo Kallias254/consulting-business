@@ -19,6 +19,7 @@ import {
 import { Navbar } from '../../_components/Navbar'
 import { Footer } from '../../_components/Footer'
 import { EditorialCard, EditorialReveal, ReadingProgressBar } from '../../_components/EditorialPrimitives'
+import { ServiceScopingCard } from '../../_components/ServiceScopingCard'
 import Link from 'next/link'
 import {
   IconCheck,
@@ -245,85 +246,23 @@ export default function GrantFellowshipProductionPage() {
       </Box>
 
       {/* ── Milestone Scoping CTA (Single Winning CTA) ── */}
-      <Box component="section" py={SECTION_SPACING} bg={active.background} style={{ borderTop: `1px solid ${active.primary}12` }}>
-        <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
-          <EditorialCard
-            p={{ base: rem(28), sm: rem(36), md: rem(48) }}
-            bg={active.surface}
-            interactive={false}
-          >
-            <SimpleGrid cols={{ base: 1, md: 2 }} spacing={{ base: rem(24), md: rem(48) }} style={{ alignItems: 'center' }}>
-              <Stack gap="md">
-                <Title order={2} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(28), color: active.primary, fontWeight: 600 }}>
-                  Scoped for Grants, Fellowships &amp; Research Budgets.
-                </Title>
-                <Text size="sm" c="dimmed" lh={1.7}>
-                  Share your funding call, page requirements, and submission deadline. Within 24 hours, we deliver an itemized milestone schedule aligned to your institutional timeline.
-                </Text>
-                <Stack gap={rem(8)}>
-                  {[
-                    'Fixed milestone roadmap built around your agency submission cutoff',
-                    'Multi-investigator coordination & biosketch/reference synchronization',
-                    'Clean itemized invoicing compatible with startup & grant funds',
-                    '365 days of panel-feedback resubmission coverage included',
-                  ].map((item, idx) => (
-                    <Group key={idx} gap="xs" align="flex-start" wrap="nowrap">
-                      <IconCheck size={15} color={active.accent} style={{ flexShrink: 0, marginTop: rem(2) }} />
-                      <Text size="xs" c={active.primary} lh={1.5}>
-                        {item}
-                      </Text>
-                    </Group>
-                  ))}
-                </Stack>
-              </Stack>
-
-              <Stack gap="md" pl={{ md: rem(24) }}>
-                <Title order={3} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(24), fontWeight: 600, color: active.primary, lineHeight: 1.25 }}>
-                  Ready to move forward?
-                </Title>
-                <Text size="sm" c="dimmed" lh={1.65}>
-                  Share your funding call and submission date and receive a clear production plan within 24 hours.
-                </Text>
-
-                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm" mt={rem(4)}>
-                  <Link href="/order?type=grant" style={{ textDecoration: 'none' }}>
-                    <Button
-                      fullWidth
-                      size="md"
-                      radius={0}
-                      rightSection={<IconArrowRight size={16} />}
-                      style={{
-                        backgroundColor: active.accent,
-                        color: '#ffffff',
-                        fontWeight: 700,
-                        height: rem(48),
-                      }}
-                    >
-                      Plan Grant Packet
-                    </Button>
-                  </Link>
-                  <Link href="/consultation" style={{ textDecoration: 'none' }}>
-                    <Button
-                      fullWidth
-                      size="md"
-                      radius={0}
-                      variant="outline"
-                      style={{
-                        borderColor: `${active.primary}30`,
-                        color: active.primary,
-                        fontWeight: 600,
-                        height: rem(48),
-                      }}
-                    >
-                      Intro Session
-                    </Button>
-                  </Link>
-                </SimpleGrid>
-              </Stack>
-            </SimpleGrid>
-          </EditorialCard>
-        </Container>
-      </Box>
+      <ServiceScopingCard
+        eyebrow="GRANT & FELLOWSHIP SCOPING"
+        title="Scoped for Grants, Fellowships & Research Budgets."
+        description="Share your funding call, page requirements, and submission deadline. Within 24 hours, we deliver an itemized milestone schedule aligned to your institutional timeline."
+        checklist={[
+          'Fixed milestone roadmap built around your agency submission cutoff',
+          'Multi-investigator coordination & biosketch/reference synchronization',
+          'Clean itemized invoicing compatible with startup & grant funds',
+          '365 days of panel-feedback resubmission coverage included',
+        ]}
+        ctaDescription="Share your funding call and submission date and receive a clear production plan within 24 hours."
+        primaryCtaLabel="Plan Grant Packet"
+        primaryCtaHref="/order?type=grant"
+        imageSrc="/images/service-grant.jpg"
+        imageAlt="Linen research grant dossier folder and notebook on a dark oak desk"
+        imageCaption="FUNDER-RUBRIC ALIGNED"
+      />
 
       {/* ── FAQ ── */}
       <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>

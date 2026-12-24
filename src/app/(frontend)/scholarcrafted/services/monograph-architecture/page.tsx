@@ -20,6 +20,7 @@ import {
 import { Navbar } from '../../_components/Navbar'
 import { Footer } from '../../_components/Footer'
 import { EditorialCard, EditorialReveal, ReadingProgressBar } from '../../_components/EditorialPrimitives'
+import { ServiceScopingCard } from '../../_components/ServiceScopingCard'
 import Link from 'next/link'
 import {
   IconCheck,
@@ -235,86 +236,24 @@ export default function MonographArchitecturePage() {
       </Box>
 
       {/* ── Transparent Milestone Pricing ── */}
-      <Box component="section" py={SECTION_SPACING} bg={active.background} style={{ borderTop: `1px solid ${active.primary}12` }}>
-        <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
-          <EditorialCard
-            p={{ base: rem(28), sm: rem(36), md: rem(48) }}
-            bg={active.surface}
-            interactive={false}
-          >
-            <SimpleGrid cols={{ base: 1, md: 2 }} spacing={{ base: rem(24), md: rem(48) }} style={{ alignItems: 'center' }}>
-              <Stack gap="md">
-                <Title order={2} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(28), color: active.primary, fontWeight: 600 }}>
-                  Scoped for Books, Handbooks &amp; Institutional Budgets.
-                </Title>
-                <Text size="sm" c="dimmed" lh={1.7}>
-                  Whether you are pitching a single-author textbook or coordinating 20 handbook contributors under a Routledge deadline, we structure each engagement around clear production milestones and institutional invoicing.
-                </Text>
-                <Stack gap={rem(8)}>
-                  {[
-                    'Chapter-by-chapter or stage-based milestone schedule tailored to your press timeline',
-                    'Acquisition prospectus, competitive title matrix & sample chapter packaging',
-                    'Multi-contributor coordination, style enforcement & Cindex/SKY indexing',
-                    '365 days of press revision memo coverage included at zero extra charge',
-                    'Itemized institutional invoicing compatible with startup funds, subventions & grants',
-                  ].map((item, idx) => (
-                    <Group key={idx} gap="xs" align="flex-start" wrap="nowrap">
-                      <IconCheck size={15} color={active.accent} style={{ flexShrink: 0, marginTop: rem(2) }} />
-                      <Text size="xs" c={active.primary} lh={1.5}>
-                        {item}
-                      </Text>
-                    </Group>
-                  ))}
-                </Stack>
-              </Stack>
-
-              <Stack gap="md" pl={{ md: rem(24) }}>
-                <Title order={3} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(24), fontWeight: 600, color: active.primary, lineHeight: 1.25 }}>
-                  Ready to move forward?
-                </Title>
-                <Text size="sm" c="dimmed" lh={1.65}>
-                  Share your prospectus, chapter count, or contributor plan and receive a clear schedule within 24 hours.
-                </Text>
-
-                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm" mt={rem(4)}>
-                  <Link href="/order?track=b" style={{ textDecoration: 'none' }}>
-                    <Button
-                      fullWidth
-                      size="md"
-                      radius={0}
-                      rightSection={<IconArrowRight size={16} />}
-                      style={{
-                        backgroundColor: active.accent,
-                        color: '#ffffff',
-                        fontWeight: 700,
-                        height: rem(48),
-                      }}
-                    >
-                      Plan Book Project
-                    </Button>
-                  </Link>
-                  <Link href="/consultation" style={{ textDecoration: 'none' }}>
-                    <Button
-                      fullWidth
-                      size="md"
-                      radius={0}
-                      variant="outline"
-                      style={{
-                        borderColor: `${active.primary}30`,
-                        color: active.primary,
-                        fontWeight: 600,
-                        height: rem(48),
-                      }}
-                    >
-                      Intro Session
-                    </Button>
-                  </Link>
-                </SimpleGrid>
-              </Stack>
-            </SimpleGrid>
-          </EditorialCard>
-        </Container>
-      </Box>
+      <ServiceScopingCard
+        eyebrow="BOOK & HANDBOOK SCOPING"
+        title="Scoped for Books, Handbooks & Institutional Budgets."
+        description="Whether you are pitching a single-author textbook or coordinating 20 handbook contributors under a Routledge deadline, we structure each engagement around clear production milestones and institutional invoicing."
+        checklist={[
+          'Chapter-by-chapter or stage-based milestone schedule tailored to your press timeline',
+          'Acquisition prospectus, competitive title matrix & sample chapter packaging',
+          'Multi-contributor coordination, style enforcement & Cindex/SKY indexing',
+          '365 days of press revision memo coverage included at zero extra charge',
+          'Itemized institutional invoicing compatible with startup funds, subventions & grants',
+        ]}
+        ctaDescription="Share your prospectus, chapter count, or contributor plan and receive a clear schedule within 24 hours."
+        primaryCtaLabel="Plan Book Project"
+        primaryCtaHref="/order?track=b"
+        imageSrc="/images/service-monograph.jpg"
+        imageAlt="Clothbound university press monographs and proofs on a library desk"
+        imageCaption="UNIVERSITY PRESS & HANDBOOKS"
+      />
 
       {/* ── FAQ ── */}
       <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>
