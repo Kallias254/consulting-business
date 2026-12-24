@@ -155,7 +155,7 @@ export function ServiceScopingCard({
                 position: 'absolute',
                 inset: 0,
                 background:
-                  'linear-gradient(180deg, rgba(10,12,16,0.38) 0%, rgba(10,12,16,0.72) 48%, rgba(10,12,16,0.94) 100%)',
+                  'linear-gradient(180deg, rgba(10,12,16,0.48) 0%, rgba(10,12,16,0.82) 50%, rgba(10,12,16,0.96) 100%)',
                 zIndex: 1,
               }}
             />
@@ -170,18 +170,19 @@ export function ServiceScopingCard({
                   marginBottom: 'auto',
                 }}
               >
-                <Text
-                  size="xs"
-                  fw={700}
+                <p
                   style={{
-                    color: 'rgba(255,255,255,0.78)',
+                    margin: 0,
+                    fontSize: rem(11),
+                    fontWeight: 700,
+                    color: 'rgba(255,255,255,0.86)',
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
                     fontFamily: 'var(--font-heading-sans), var(--font-sans)',
                   }}
                 >
                   {imageCaption}
-                </Text>
+                </p>
               </Box>
             )}
 
@@ -193,6 +194,7 @@ export function ServiceScopingCard({
             >
               <Title
                 order={3}
+                c="#ffffff"
                 style={{
                   fontFamily: 'var(--font-serif)',
                   fontSize: 'clamp(1.5rem, 2.4vw, 1.85rem)',
@@ -203,13 +205,17 @@ export function ServiceScopingCard({
               >
                 {ctaTitle}
               </Title>
-              <Text
-                size="sm"
-                lh={1.7}
-                style={{ color: 'rgba(255,255,255,0.84)', maxWidth: '42ch' }}
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: rem(14.5),
+                  lineHeight: 1.7,
+                  color: 'rgba(255,255,255,0.92)',
+                  maxWidth: '42ch',
+                }}
               >
                 {ctaDescription}
-              </Text>
+              </p>
 
               <Stack gap="sm" mt={rem(6)}>
                 <Link href={primaryCtaHref} style={{ textDecoration: 'none', width: '100%' }}>

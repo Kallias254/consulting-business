@@ -920,7 +920,7 @@ function EditorialStandardsSection({ active }: { active: Record<string, string> 
         borderBottom: `1px solid ${active.primary}10`,
       }}
     >
-      <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
+      <Container size={1340} px={{ base: 'md', sm: 'xl' }}>
         <Stack gap="xl">
           <SimpleGrid cols={{ base: 1, md: 2 }} spacing={{ base: rem(24), md: rem(60) }} style={{ alignItems: 'flex-start' }}>
             <Stack gap="sm">
