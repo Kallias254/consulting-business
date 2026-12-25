@@ -1,10 +1,87 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import { ExitIntentModal } from './_components/ExitIntentModal'
 import { ScrollToTop } from './_components/ScrollToTop'
+
+const SITE_URL = 'https://scholarcrafted.com'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'ScholarCrafted | Journal, Book & Grant Editorial Studio',
+    template: '%s | ScholarCrafted',
+  },
+  description:
+    'Editorial and publication support for journal articles, R&R revisions, university press books, edited handbooks, dissertations, and research grants — 100% Track Changes, COPE-compliant, under strict NDA.',
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: SITE_URL,
+    siteName: 'ScholarCrafted',
+    title: 'ScholarCrafted | Journal, Book & Grant Editorial Studio',
+    description:
+      'Editorial and publication support for journal articles, R&R revisions, books, edited handbooks, dissertations, and research grants — strict NDA & COPE-compliant.',
+    images: [
+      {
+        url: `${SITE_URL}/images/og-scholarcrafted.jpg`,
+        width: 1200,
+        height: 630,
+        alt: 'ScholarCrafted — Journal, Book & Grant Editorial Studio',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ScholarCrafted | Journal, Book & Grant Editorial Studio',
+    description:
+      'Editorial and publication support for journal articles, R&R revisions, books, edited handbooks, dissertations, and research grants.',
+    images: [`${SITE_URL}/images/og-scholarcrafted.jpg`],
+  },
+}
+
+const SCHOLARCRATFED_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'ScholarCrafted',
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.svg`,
+      image: `${SITE_URL}/images/og-scholarcrafted.jpg`,
+      email: 'contact@scholarcrafted.com',
+      description:
+        'Editorial and publication studio supporting faculty, researchers, and doctoral scholars with peer-reviewed journal articles, R&R revisions, university press monographs, edited handbooks, dissertations, and research grants under strict NDA and COPE standards.',
+      areaServed: 'Worldwide',
+      serviceType: [
+        'Developmental Editing',
+        'Line and Copyediting',
+        'Journal Article & R&R Preparation',
+        'Book Proposal & Monograph Production',
+        'Edited Handbook Coordination',
+        'Research Grant & Fellowship Production',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: 'ScholarCrafted',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+}
 
 export default function ScholarCraftedLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="scholarcrafted-root" data-mantine-color-scheme="light">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHOLARCRATFED_SCHEMA) }}
+      />
       <style
         dangerouslySetInnerHTML={{
           __html: `

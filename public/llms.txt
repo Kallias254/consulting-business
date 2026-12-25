@@ -1,0 +1,20 @@
+# ScholarCrafted
+
+> Boutique editorial and publication studio for university faculty, researchers, and doctoral scholars — supporting peer-reviewed journal articles, R&R revisions, academic monographs, edited handbooks, dissertations, and research grants under strict NDA and COPE publishing ethics.
+
+## Core Services
+- [Journal Articles & R&R Strategy](https://scholarcrafted.com/services/thesis-to-journal): Thesis-to-journal conversion, contribution framing, desk-rejection proofing, Reviewer Response Matrices, and journal house-style compliance.
+- [Books, Press Proposals & Edited Handbooks](https://scholarcrafted.com/services/monograph-architecture): University press acquisition prospectuses (Routledge, Cognella, Oxford, Cambridge), multi-contributor handbook coordination, developmental & copyediting, galley proofs, and indexing.
+- [Grant & Fellowship Production](https://scholarcrafted.com/services/grant-fellowship-production): Narrative architecture, funder-rubric alignment (NSF, NIH, NEH, Fulbright, foundation grants), multi-PI synchronization, and institutional invoicing.
+
+## How We Work
+- [Start a Project / 24-Hour Scoping](https://scholarcrafted.com/order): Submit a manuscript draft or brief for a fixed-fee milestone proposal within 24 hours.
+- [How It Works](https://scholarcrafted.com/how-it-works): 100% Microsoft Word Track Changes, APA 7th / Chicago / IEEE compliance, strict NDA, zero ghostwriting, and 365-day revision coverage.
+- [About ScholarCrafted](https://scholarcrafted.com/about): Studio philosophy, faculty-directed standards, and institutional W-9 / grant invoicing.
+- [Publication Ethics & COPE](https://scholarcrafted.com/publication-ethics): Zero ghostwriting, zero public AI tools applied to client manuscripts, full author ownership.
+- [Confidentiality & NDA](https://scholarcrafted.com/confidentiality): Strict non-disclosure protection for unpublished research.
+- [FAQ](https://scholarcrafted.com/faq): Turnaround, scoping, Track Changes, LaTeX/Typst, and institutional payment questions.
+
+## Direct Contact
+- Email: joseph@scholarcrafted.com / contact@scholarcrafted.com
+- Intro Session Booking: https://scholarcrafted.com/consultation
