@@ -349,43 +349,40 @@ function FacultyScopingBanner({ active }: { active: Record<string, string> }) {
           pointerEvents: 'none',
         }}
       />
-      <Container size={1240} px={{ base: 'md', sm: 'xl' }} style={{ position: 'relative', zIndex: 1 }}>
-        <SimpleGrid cols={{ base: 1, md: 12 }} spacing={{ base: rem(28), md: rem(48) }} style={{ alignItems: 'center' }}>
-          <Stack gap="md" style={{ gridColumn: 'span 7' }} className="scoping-left">
-            <Text
-              size="xs"
-              fw={700}
-              style={{
-                color: active.accent,
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-              }}
-            >
-              CLEAR SCOPE BEFORE YOU COMMIT
-            </Text>
-            <Title
-              order={2}
-              style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: 'clamp(1.75rem, 3vw, 2.35rem)',
-                color: '#ffffff',
-                fontWeight: 700,
-                lineHeight: 1.15,
-                letterSpacing: '-0.02em',
-              }}
-            >
-              Know the scope, timeline, and fee within 24 hours.
-            </Title>
-            <Text size="sm" style={{ color: 'rgba(255,255,255,0.82)', maxWidth: '56ch' }} lh={1.75}>
-              Share your manuscript, book concept, or deadline and receive a single fixed-fee proposal with confirmed delivery dates — W-9 and institutional grant invoicing ready.
-            </Text>
-          </Stack>
+      <Container size={1340} px={{ base: 'md', sm: 'xl' }} style={{ position: 'relative', zIndex: 1 }}>
+        <Stack gap="md" style={{ maxWidth: 740 }}>
+          <Text
+            size="xs"
+            fw={700}
+            style={{
+              color: active.accent,
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+            }}
+          >
+            CLEAR SCOPE BEFORE YOU COMMIT
+          </Text>
+          <Title
+            order={2}
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: 'clamp(1.75rem, 3vw, 2.35rem)',
+              color: '#ffffff',
+              fontWeight: 700,
+              lineHeight: 1.15,
+              letterSpacing: '-0.02em',
+            }}
+          >
+            Know the scope, timeline, and fee within 24 hours.
+          </Title>
+          <Text size="md" style={{ color: 'rgba(255,255,255,0.82)', maxWidth: '60ch' }} lh={1.75}>
+            Share your manuscript, book concept, or deadline and receive a single fixed-fee proposal with confirmed delivery dates — W-9 and institutional grant invoicing ready.
+          </Text>
 
-          <Stack gap="sm" style={{ gridColumn: 'span 5' }} className="scoping-right">
-            <Link href="/order" style={{ textDecoration: 'none', width: '100%' }}>
+          <Group gap="lg" mt="sm" align="center" wrap="wrap">
+            <Link href="/order" style={{ textDecoration: 'none' }} className="scoping-cta-link">
               <Button
-                fullWidth
                 size="md"
                 radius={0}
                 rightSection={<IconArrowRight size={16} />}
@@ -394,6 +391,8 @@ function FacultyScopingBanner({ active }: { active: Record<string, string> }) {
                   color: '#ffffff',
                   fontWeight: 700,
                   height: rem(50),
+                  paddingLeft: rem(28),
+                  paddingRight: rem(28),
                   fontFamily: 'var(--font-heading-sans), var(--font-sans)',
                   letterSpacing: '0.04em',
                 }}
@@ -401,38 +400,18 @@ function FacultyScopingBanner({ active }: { active: Record<string, string> }) {
                 Request a Project Scope
               </Button>
             </Link>
-            <a
-              href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ textDecoration: 'none', width: '100%' }}
-            >
-              <Button
-                fullWidth
-                size="md"
-                radius={0}
-                variant="outline"
-                style={{
-                  borderColor: 'rgba(255,255,255,0.34)',
-                  color: '#ffffff',
-                  fontWeight: 600,
-                  height: rem(48),
-                  fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                Schedule an Intro Session
-              </Button>
-            </a>
-            <Text size="xs" ta="center" mt={rem(4)} style={{ color: 'rgba(255,255,255,0.68)', letterSpacing: '0.03em' }}>
-              365-day revision coverage
+            <Text size="xs" style={{ color: 'rgba(255,255,255,0.7)', letterSpacing: '0.03em' }}>
+              Includes 365-day revision coverage
             </Text>
-          </Stack>
-        </SimpleGrid>
+          </Group>
+        </Stack>
       </Container>
       <style>{`
-        @media (max-width: 62em) {
-          .scoping-left, .scoping-right { grid-column: span 1 !important; }
+        @media (max-width: 480px) {
+          .scoping-cta-link,
+          .scoping-cta-link > button {
+            width: 100% !important;
+          }
         }
       `}</style>
     </Box>
