@@ -1,13 +1,12 @@
 'use client'
 
-import React, { useState, useEffect, Suspense } from 'react'
+import React, { useState, Suspense } from 'react'
 import {
   Container,
   Title,
   Text,
   Box,
   SimpleGrid,
-  Grid,
   Stack,
   Button,
   rem,
@@ -19,32 +18,19 @@ import {
   Textarea,
   NumberInput,
   Accordion,
-  Badge,
   Anchor,
   FileInput,
 } from '@mantine/core'
 import { useSearchParams } from 'next/navigation'
-import Link from 'next/link'
 import {
   IconCheck,
   IconArrowRight,
-  IconShieldCheck,
-  IconFileText,
-  IconBook2,
-  IconStar,
-  IconCertificate,
-  IconLock,
   IconMessages,
-  IconScale,
-  IconClock,
   IconUpload,
-  IconCalendar,
-  IconUserCheck,
-  IconChevronUp,
 } from '@tabler/icons-react'
 import { Navbar } from '../_components/Navbar'
 import { Footer } from '../_components/Footer'
-import { EditorialCard, EditorialReveal } from '../_components/EditorialPrimitives'
+import { EditorialCard } from '../_components/EditorialPrimitives'
 import { SECTION_SPACING } from '@/layout'
 
 const SALUTATIONS = [
@@ -106,7 +92,7 @@ const orderFAQs = [
   },
   {
     q: 'How does the project scoping and proposal process work?',
-    a: 'You submit your project details, target publication, and manuscript draft (or word count). Within 24 hours, our senior editorial desk assesses your narrative structure and delivers an itemized milestone proposal outlining exact deliverables, schedule, and pricing. You can also schedule an optional 15-minute scoping call before work begins.',
+    a: 'You submit your project details, target publication, and manuscript draft (or word count). Within 24 hours, our senior editorial desk assesses your narrative structure and delivers an itemized milestone proposal outlining exact deliverables, schedule, and pricing. You can also schedule an optional 30-minute Intro Session before work begins.',
   },
   {
     q: 'How does the 50/50 payment milestone plan work?',
@@ -179,16 +165,6 @@ function OrderPageContent() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
-
-  const [showBackToTop, setShowBackToTop] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setShowBackToTop(window.scrollY > 400)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
   // Handle Custom Scope submission
   const handleSubmit = async (e: React.FormEvent) => {
@@ -286,6 +262,23 @@ function OrderPageContent() {
 
             <Text size="md" c="dimmed" lh={1.75} style={{ maxWidth: '56ch' }}>
               Tell us a bit about your manuscript, book, or grant. We&rsquo;ll reply within 24 hours with a clear plan and timeline.
+            </Text>
+
+            <Text size="sm" c="dimmed" mt={rem(4)}>
+              Early-stage concept or prefer to talk first?{' '}
+              <Anchor
+                href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
+                target="_blank"
+                rel="noopener noreferrer"
+                fw={600}
+                style={{
+                  color: active.accent,
+                  textDecoration: 'underline',
+                  textUnderlineOffset: '3px',
+                }}
+              >
+                Schedule a 30-minute Intro Session &rarr;
+              </Anchor>
             </Text>
           </Stack>
         </Container>
@@ -402,7 +395,7 @@ function OrderPageContent() {
                           size="sm"
                         />
                         <TextInput
-                          label="First Name *"
+                          label="First Name"
                           placeholder="Jane"
                           required
                           value={firstName}
@@ -411,7 +404,7 @@ function OrderPageContent() {
                           size="sm"
                         />
                         <TextInput
-                          label="Last Name *"
+                          label="Last Name"
                           placeholder="Doe"
                           required
                           value={lastName}
@@ -423,7 +416,7 @@ function OrderPageContent() {
 
                       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
                         <TextInput
-                          label="Email Address *"
+                          label="Email Address"
                           placeholder="you@university.edu or name@gmail.com"
                           type="email"
                           required
@@ -434,7 +427,7 @@ function OrderPageContent() {
                           description="Your milestone proposal will be sent here."
                         />
                         <TextInput
-                          label="University / Institution *"
+                          label="University / Institution"
                           placeholder="e.g. Stanford, Cambridge, Michigan"
                           required
                           value={institution}
@@ -446,7 +439,7 @@ function OrderPageContent() {
 
                       {/* Primary Document or Project Type */}
                       <Select
-                        label="Primary Document or Project Type *"
+                        label="Primary Document or Project Type"
                         placeholder="Select your project type (e.g., Chapter, Article, Monograph)..."
                         data={PROJECT_TYPE_OPTIONS}
                         value={selectedProjectType}
@@ -463,7 +456,7 @@ function OrderPageContent() {
 
                       {/* Discipline */}
                       <Select
-                        label="Academic Discipline *"
+                        label="Academic Discipline"
                         data={DISCIPLINES}
                         value={discipline}
                         onChange={setDiscipline}
@@ -565,61 +558,7 @@ function OrderPageContent() {
 
             {/* Supporting Overview Cards stacked cleanly top-to-bottom below the form */}
             <Stack gap={rem(24)}>
-              <EditorialCard
-                p={{ base: rem(24), md: rem(36) }}
-                bg={active.surface}
-                interactive={false}
-              >
-                <Title
-                  order={3}
-                  style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontSize: rem(22),
-                    color: active.primary,
-                    fontWeight: 600,
-                    lineHeight: 1.25,
-                  }}
-                >
-                  What Every Full Project Scope Includes
-                </Title>
-
-                <Divider color={`${active.primary}10`} my={rem(18)} />
-
-                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing={rem(20)}>
-                  {[
-                    {
-                      title: '24-Hour Custom Milestone Proposal',
-                      desc: 'An itemized production roadmap with confirmed turnaround dates, deliverable stages, and transparent fixed terms.',
-                    },
-                    {
-                      title: 'Publisher & Discipline Alignment',
-                      desc: 'Matched to your target press, journal board, or grant agency (Routledge, Cognella, Oxford, Q1/Q2, NSF/Foundation).',
-                    },
-                    {
-                      title: '365-Day Committee & Reviewer Coverage',
-                      desc: 'Secondary revision passes at zero extra charge when your advisor, committee, or peer reviewers request changes.',
-                    },
-                    {
-                      title: 'Official Editorial Compliance Certificate',
-                      desc: 'Issued upon completion for graduate school clearance, institutional reporting, or journal submission verification.',
-                    },
-                  ].map((item, i) => (
-                    <Group key={i} gap="sm" align="flex-start" wrap="nowrap">
-                      <IconCheck size={16} color={active.accent} style={{ flexShrink: 0, marginTop: rem(3) }} />
-                      <Box>
-                        <Text size="sm" fw={700} c={active.primary} lh={1.35}>
-                          {item.title}
-                        </Text>
-                        <Text size="xs" c="dimmed" lh={1.55} mt={rem(4)}>
-                          {item.desc}
-                        </Text>
-                      </Box>
-                    </Group>
-                  ))}
-                </SimpleGrid>
-              </EditorialCard>
-
-              {/* Faculty Intro Session Card */}
+              {/* Faculty Intro Session Card — Immediate safety net right below the form */}
               <EditorialCard
                 p={{ base: rem(24), md: rem(36) }}
                 bg={active.surface}
@@ -663,70 +602,67 @@ function OrderPageContent() {
                   </Anchor>
                 </Group>
               </EditorialCard>
+
+              <EditorialCard
+                p={{ base: rem(24), md: rem(36) }}
+                bg={active.surface}
+                interactive={false}
+              >
+                <Title
+                  order={3}
+                  style={{
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: rem(22),
+                    color: active.primary,
+                    fontWeight: 600,
+                    lineHeight: 1.25,
+                  }}
+                >
+                  What Every Full Project Scope Includes
+                </Title>
+
+                <Divider color={`${active.primary}10`} my={rem(18)} />
+
+                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing={rem(20)}>
+                  {[
+                    {
+                      title: '24-Hour Custom Milestone Proposal',
+                      desc: 'An itemized production roadmap with confirmed turnaround dates, deliverable stages, and transparent fixed terms.',
+                    },
+                    {
+                      title: 'Publisher & Discipline Alignment',
+                      desc: 'Matched to your target press, journal board, or grant agency (Routledge, Cognella, Oxford, Q1/Q2, NSF/Foundation).',
+                    },
+                    {
+                      title: '365-Day Committee & Reviewer Coverage',
+                      desc: 'Secondary revision passes at zero extra charge when your advisor, committee, or peer reviewers request changes.',
+                    },
+                    {
+                      title: '100% Track Changes & Strict NDA',
+                      desc: 'Every edit transparently tracked under enforceable non-disclosure — with an Official Editorial Compliance Certificate upon completion.',
+                    },
+                  ].map((item, i) => (
+                    <Group key={i} gap="sm" align="flex-start" wrap="nowrap">
+                      <IconCheck size={16} color={active.accent} style={{ flexShrink: 0, marginTop: rem(3) }} />
+                      <Box>
+                        <Text size="sm" fw={700} c={active.primary} lh={1.35}>
+                          {item.title}
+                        </Text>
+                        <Text size="xs" c="dimmed" lh={1.55} mt={rem(4)}>
+                          {item.desc}
+                        </Text>
+                      </Box>
+                    </Group>
+                  ))}
+                </SimpleGrid>
+              </EditorialCard>
             </Stack>
           </Stack>
         </Container>
       </Box>
 
-      {/* ── Quality Commitments & Ethical Standards ── */}
-      <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>
-        <Container size={1340} px={{ base: 'md', sm: 'xl' }}>
-          <Stack gap={rem(36)}>
-            <Box style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
-              <Text size="xs" fw={700} c={active.accent} style={{ letterSpacing: '0.16em', textTransform: 'uppercase' }}>
-                STANDARD EDITORIAL SAFEGUARDS
-              </Text>
-              <Title order={2} mt="xs" style={{ fontFamily: 'var(--font-serif)', fontSize: rem(28), color: active.primary, fontWeight: 600 }}>
-                Every engagement is governed by rigorous academic standards.
-              </Title>
-            </Box>
-
-            <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing={rem(24)}>
-              {[
-                {
-                  icon: <IconCertificate size={24} color={active.accent} />,
-                  title: '100% Track Changes in Word',
-                  desc: 'Every syntactic adjustment and structural transition is visibly tracked. You retain final authority over every comma.',
-                },
-                {
-                  icon: <IconScale size={24} color={active.accent} />,
-                  title: 'Zero Ghostwriting Guarantee',
-                  desc: 'We never author original research or fabricate findings. Your scholarship remains entirely your intellectual creation.',
-                },
-                {
-                  icon: <IconShieldCheck size={24} color={active.accent} />,
-                  title: 'Strict Institutional NDA',
-                  desc: 'Unpublished findings and dissertation chapters are protected under enforceable non-disclosure agreements.',
-                },
-                {
-                  icon: <IconUserCheck size={24} color={active.accent} />,
-                  title: 'Direct Editorial Collaboration',
-                  desc: 'No anonymous ticket queues. Direct dialogue with our Managing Director and your discipline-matched doctoral editor.',
-                },
-              ].map((card, i) => (
-                <EditorialReveal key={i} delay={i * 60}>
-                  <EditorialCard
-                    p={{ base: rem(24), md: rem(28) }}
-                    bg={active.background}
-                    style={{ height: '100%' }}
-                  >
-                    <Box mb="md">{card.icon}</Box>
-                    <Text fw={700} size="sm" c={active.primary} mb={rem(6)}>
-                      {card.title}
-                    </Text>
-                    <Text size="xs" c="dimmed" lh={1.65}>
-                      {card.desc}
-                    </Text>
-                  </EditorialCard>
-                </EditorialReveal>
-              ))}
-            </SimpleGrid>
-          </Stack>
-        </Container>
-      </Box>
-
       {/* ── Centered FAQ ── */}
-      <Box component="section" py={SECTION_SPACING} bg={active.background} style={{ borderTop: `1px solid ${active.primary}12` }}>
+      <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>
         <Container size={840} px={{ base: 'md', sm: 'xl' }}>
           <Stack gap="xl">
             <Box style={{ textAlign: 'center' }}>
