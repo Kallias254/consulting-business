@@ -328,34 +328,25 @@ export default function AboutPage() {
             </SimpleGrid>
 
             <Center mt="sm">
-              <Group gap="md" wrap="wrap">
-                <Link href="/order" style={{ textDecoration: 'none' }}>
-                  <Button
-                    size="md"
-                    radius={0}
-                    rightSection={<IconArrowRight size={16} />}
-                    style={{ backgroundColor: active.accent, color: '#ffffff', fontWeight: 700, height: rem(48), paddingLeft: rem(28), paddingRight: rem(28) }}
-                  >
-                    Start a Project
-                  </Button>
-                </Link>
-                <a
-                  href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: 'none' }}
+              <Link href="/order" style={{ textDecoration: 'none' }}>
+                <Button
+                  size="md"
+                  radius={0}
+                  rightSection={<IconArrowRight size={16} />}
+                  style={{
+                    backgroundColor: active.accent,
+                    color: '#ffffff',
+                    fontWeight: 700,
+                    height: rem(48),
+                    paddingLeft: rem(28),
+                    paddingRight: rem(28),
+                    fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+                    letterSpacing: '0.04em',
+                  }}
                 >
-                  <Button
-                    size="md"
-                    variant="outline"
-                    color={active.primary}
-                    radius={0}
-                    style={{ borderColor: `${active.primary}35`, color: active.primary, fontWeight: 600, height: rem(48) }}
-                  >
-                    Schedule an Intro Session
-                  </Button>
-                </a>
-              </Group>
+                  Start a Project
+                </Button>
+              </Link>
             </Center>
           </Stack>
         </Container>
