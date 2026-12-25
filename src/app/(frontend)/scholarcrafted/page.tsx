@@ -632,35 +632,18 @@ function ManuscriptSituationSection({ active }: { active: Record<string, string>
             }}
           >
             <Stack gap={compact ? 'sm' : 'md'}>
-              <Group justify="space-between" align="flex-start" wrap="wrap" gap="xs">
-                <Title
-                  order={3}
-                  style={{
-                    fontSize: compact ? rem(18) : 'clamp(1.25rem, 2vw, 1.45rem)',
-                    fontFamily: 'var(--font-serif)',
-                    fontWeight: 700,
-                    color: active.primary,
-                    flex: '1 1 200px',
-                    lineHeight: 1.25,
-                  }}
-                >
-                  {svc.title}
-                </Title>
-                <Text
-                  size="xs"
-                  fw={700}
-                  c={active.accent}
-                  style={{
-                    border: `1px solid ${active.accent}`,
-                    padding: `${rem(3)} ${rem(8)}`,
-                    whiteSpace: 'nowrap',
-                    flexShrink: 0,
-                    fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-                  }}
-                >
-                  {svc.badge}
-                </Text>
-              </Group>
+              <Title
+                order={3}
+                style={{
+                  fontSize: compact ? rem(18) : 'clamp(1.25rem, 2vw, 1.45rem)',
+                  fontFamily: 'var(--font-serif)',
+                  fontWeight: 700,
+                  color: active.primary,
+                  lineHeight: 1.25,
+                }}
+              >
+                {svc.title}
+              </Title>
               <Text size="sm" c="dimmed" lh={1.7}>
                 {svc.desc}
               </Text>
