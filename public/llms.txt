@@ -1,6 +1,6 @@
 # ScholarCrafted
 
-> Boutique editorial and publication studio for university faculty, researchers, and doctoral scholars — supporting peer-reviewed journal articles, R&R revisions, academic monographs, edited handbooks, dissertations, and research grants under strict NDA and COPE publishing ethics.
+> Boutique editorial and publication studio for university faculty and researchers — supporting peer-reviewed journal articles, R&R revisions, university press monographs, edited handbooks, and research grants under strict NDA and COPE publishing ethics.
 
 ## Core Services
 - [Journal Articles & R&R Strategy](https://scholarcrafted.com/services/thesis-to-journal): Thesis-to-journal conversion, contribution framing, desk-rejection proofing, Reviewer Response Matrices, and journal house-style compliance.

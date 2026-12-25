@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | ScholarCrafted',
   },
   description:
-    'Editorial and publication support for journal articles, R&R revisions, university press books, edited handbooks, dissertations, and research grants — 100% Track Changes, COPE-compliant, under strict NDA.',
+    'Editorial and publication support for peer-reviewed journal articles, R&R revisions, university press books, edited handbooks, and research grants — 100% Track Changes, COPE-compliant, under strict NDA.',
   alternates: {
     canonical: SITE_URL,
   },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: 'ScholarCrafted',
     title: 'ScholarCrafted | Journal, Book & Grant Editorial Studio',
     description:
-      'Editorial and publication support for journal articles, R&R revisions, books, edited handbooks, dissertations, and research grants — strict NDA & COPE-compliant.',
+      'Editorial and publication support for peer-reviewed journal articles, R&R revisions, university press books, edited handbooks, and research grants — strict NDA & COPE-compliant.',
     images: [
       {
         url: `${SITE_URL}/images/og-scholarcrafted.jpg`,
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'ScholarCrafted | Journal, Book & Grant Editorial Studio',
     description:
-      'Editorial and publication support for journal articles, R&R revisions, books, edited handbooks, dissertations, and research grants.',
+      'Editorial and publication support for peer-reviewed journal articles, R&R revisions, university press books, edited handbooks, and research grants.',
     images: [`${SITE_URL}/images/og-scholarcrafted.jpg`],
   },
 }
@@ -54,7 +54,7 @@ const SCHOLARCRATFED_SCHEMA = {
       image: `${SITE_URL}/images/og-scholarcrafted.jpg`,
       email: 'contact@scholarcrafted.com',
       description:
-        'Editorial and publication studio supporting faculty, researchers, and doctoral scholars with peer-reviewed journal articles, R&R revisions, university press monographs, edited handbooks, dissertations, and research grants under strict NDA and COPE standards.',
+        'Editorial and publication studio supporting university faculty and researchers with peer-reviewed journal articles, R&R revisions, university press monographs, edited handbooks, and research grants under strict NDA and COPE standards.',
       areaServed: 'Worldwide',
       serviceType: [
         'Developmental Editing',
