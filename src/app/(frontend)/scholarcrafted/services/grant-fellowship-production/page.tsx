@@ -224,8 +224,8 @@ export default function GrantFellowshipProductionPage() {
                 },
                 {
                   icon: <IconRefresh size={22} color={active.accent} />,
-                  title: 'Resubmission Coverage',
-                  desc: '365-day support for panel feedback revisions and secondary fellowship cycles at zero extra charge.',
+                  title: 'Pre-Submission Final Polish',
+                  desc: 'Includes a final pre-cutoff revision pass before submission, plus priority returning-client scoping for future panel resubmissions.',
                 },
               ].map((feat, i) => (
                 <EditorialReveal key={i} delay={i * 60}>
@@ -254,7 +254,7 @@ export default function GrantFellowshipProductionPage() {
           'Fixed milestone roadmap built around your agency submission cutoff',
           'Multi-investigator coordination & biosketch/reference synchronization',
           'Clean itemized invoicing compatible with startup & grant funds',
-          '365 days of panel-feedback resubmission coverage included',
+          'Final pre-submission polish pass included before your agency cutoff',
         ]}
         ctaDescription="Share your funding call and submission date and receive a clear production plan within 24 hours."
         primaryCtaLabel="Plan Grant Packet"

@@ -236,8 +236,8 @@ export default function ThesisToJournalPage() {
                 },
                 {
                   icon: <IconRefresh size={22} color={active.accent} />,
-                  title: '365-Day Reviewer Coverage',
-                  desc: 'When your journal reviewers or committee issue revision memos, secondary passes are included at zero extra charge.',
+                  title: 'Follow-Up Revision Pass',
+                  desc: 'Includes a complimentary follow-up pass for minor post-delivery adjustments, with multi-round R&R support scoped cleanly when needed.',
                 },
               ].map((feat, i) => (
                 <EditorialReveal key={i} delay={i * 60}>
@@ -266,7 +266,7 @@ export default function ThesisToJournalPage() {
           'Contribution framing & structural extraction tailored to your target journal',
           'Point-by-point R&R Reviewer Response Matrix & editor cover memo',
           'House-style compliance, blind-review scrubbing & DOI verification',
-          '365-day secondary revision coverage for subsequent reviewer rounds',
+          'Follow-up revision pass included for post-delivery & minor reviewer tweaks',
           'Official Editorial Compliance Certificate issued upon completion',
         ]}
         ctaDescription="Share your draft or reviewer memo and receive a clear project plan and timeline within 24 hours."

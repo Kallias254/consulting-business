@@ -214,8 +214,8 @@ export default function MonographArchitecturePage() {
                 },
                 {
                   icon: <IconRefresh size={22} color={active.accent} />,
-                  title: '365-Day Coverage & NDA',
-                  desc: 'Unpublished manuscripts remain protected under strict NDA, with secondary revision passes included when press editors issue memos.',
+                  title: 'Milestone Revisions & NDA',
+                  desc: 'Unpublished manuscripts stay protected under strict NDA, with a follow-up revision pass built into every book milestone.',
                 },
               ].map((feat, i) => (
                 <EditorialReveal key={i} delay={i * 60}>
@@ -244,7 +244,7 @@ export default function MonographArchitecturePage() {
           'Chapter-by-chapter or stage-based milestone schedule tailored to your press timeline',
           'Acquisition prospectus, competitive title matrix & sample chapter packaging',
           'Multi-contributor coordination, style enforcement & Cindex/SKY indexing',
-          '365 days of press revision memo coverage included at zero extra charge',
+          'Follow-up revision pass included at each production milestone',
           'Itemized institutional invoicing compatible with startup funds, subventions & grants',
         ]}
         ctaDescription="Share your prospectus, chapter count, or contributor plan and receive a clear schedule within 24 hours."

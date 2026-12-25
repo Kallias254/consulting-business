@@ -103,8 +103,8 @@ const orderFAQs = [
     a: 'Yes. We frequently work with BibTeX cross-checks, template adherence, equation formatting, and document engineering in both LaTeX and Typst. We provide marked-up source files or tracked PDF/Word counterparts according to your preference.',
   },
   {
-    q: 'What is the 365-day re-editing guarantee?',
-    a: 'All full project engagements include 365 days of revision coverage. When your dissertation committee, thesis advisor, or journal reviewer issues revisions, submit your updated sections for secondary passes at zero extra charge.',
+    q: 'What does your follow-up revision support include?',
+    a: 'Every full project engagement includes a complimentary follow-up pass on post-delivery adjustments and minor reviewer or editor tweaks to the edited text. If a subsequent round introduces major new sections or a full structural rewrite, we quote it transparently as a focused follow-on milestone.',
   },
   {
     q: 'Is working with ScholarCrafted permitted by my university and target publisher?',
@@ -549,7 +549,7 @@ function OrderPageContent() {
                       </Button>
 
                       <Text size="xs" c="dimmed" style={{ textAlign: 'center' }}>
-                        Itemized 24-hour milestone scope &bull; 365-day revision coverage included &bull; Strict NDA
+                        Itemized 24-hour milestone scope &bull; Follow-up revision pass included &bull; Strict NDA
                       </Text>
                     </Stack>
                   </form>
@@ -634,8 +634,8 @@ function OrderPageContent() {
                       desc: 'Matched to your target press, journal board, or grant agency (Routledge, Cognella, Oxford, Q1/Q2, NSF/Foundation).',
                     },
                     {
-                      title: '365-Day Committee & Reviewer Coverage',
-                      desc: 'Secondary revision passes at zero extra charge when your advisor, committee, or peer reviewers request changes.',
+                      title: 'Follow-Up Revision Support',
+                      desc: 'Includes a complimentary follow-up pass on post-delivery adjustments and minor reviewer tweaks; multi-round R&R or press-proof stages are scoped clearly upfront.',
                     },
                     {
                       title: '100% Track Changes & Strict NDA',

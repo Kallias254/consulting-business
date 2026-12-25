@@ -307,10 +307,10 @@ export default function FAQPage() {
                   <IconFileCheck size={24} color={active.accent} stroke={1.6} style={{ flexShrink: 0, marginTop: rem(2) }} />
                   <Stack gap={rem(6)}>
                     <Text fw={700} size="sm" c={active.primary}>
-                      365-Day Reviewer Coverage &amp; Institutional Invoicing
+                      Follow-Up Revision Support &amp; Institutional Invoicing
                     </Text>
                     <Text size="sm" c="dimmed" lh={1.7}>
-                      Every full project includes 365 days of secondary revision support for committee or peer-review memos, plus itemized invoices for startup and grant funds.
+                      Every full project includes a complimentary follow-up pass for post-delivery adjustments, plus itemized W-9 invoices for startup and grant funds.
                     </Text>
                   </Stack>
                 </Group>

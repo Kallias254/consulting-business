@@ -203,8 +203,8 @@ export default function AboutPage() {
                 },
                 {
                   num: '03',
-                  title: 'Compliance & Revision Coverage',
-                  desc: 'Files arrive submission-ready with transparent Track Changes — backed by 365 days of follow-up passes when reviewers or editors respond.',
+                  title: 'Submission-Ready Handoff',
+                  desc: 'Files arrive clean with transparent Track Changes and a complimentary follow-up pass for final post-delivery adjustments.',
                 },
               ].map((step, i) => (
                 <EditorialReveal key={step.num} delay={i * 70}>

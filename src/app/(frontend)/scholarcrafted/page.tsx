@@ -55,7 +55,7 @@ const homeFaqs = [
   },
   {
     q: 'Do you support follow-up revisions when reviewers or editors respond?',
-    a: 'Yes. Full project engagements include 365-day revision coverage. When your advisor, committee, press editor, or peer reviewers return comments, you can send updated sections back for follow-up alignment passes without starting from scratch.',
+    a: 'Yes. Every full engagement includes a complimentary follow-up pass on post-delivery adjustments and minor reviewer or editor tweaks. If a peer-review round or new press stage requires substantial new writing or structural overhaul, we scope it cleanly as a follow-on milestone rather than making you start from scratch.',
   },
   {
     q: 'Can departmental budgets, startup funds, or research grants cover the fee?',
@@ -164,7 +164,7 @@ function ThreeOutcomeTracksSection({ active }: { active: Record<string, string> 
         'Target journal Aims & Scope alignment & cover memos',
         'Point-by-point R&R reviewer response matrices',
         'House style compliance, anonymization & DOI/reference checks',
-        '365-day follow-up coverage for subsequent review rounds',
+        'Follow-up revision pass included for post-delivery tweaks',
       ],
       orderHref: '/order?track=a',
       detailsHref: '/services/thesis-to-journal',
@@ -401,7 +401,7 @@ function FacultyScopingBanner({ active }: { active: Record<string, string> }) {
               </Button>
             </Link>
             <Text size="xs" style={{ color: 'rgba(255,255,255,0.7)', letterSpacing: '0.03em' }}>
-              Includes 365-day revision coverage
+              Follow-up revision pass included &middot; Strict NDA
             </Text>
           </Group>
         </Stack>
@@ -440,7 +440,7 @@ function HowWeWorkSection({ active }: { active: Record<string, string> }) {
     {
       num: '04',
       title: 'Submission-Ready Delivery & Follow-Through',
-      desc: 'Clean final files ready for print, review, or submission — backed by 365-day revision coverage when editors or reviewers respond.',
+      desc: 'Clean final files ready for print, review, or submission — including a follow-up revision pass for final adjustments before you submit.',
     },
   ]
 
