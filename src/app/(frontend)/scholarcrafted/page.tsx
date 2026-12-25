@@ -168,7 +168,7 @@ function ThreeOutcomeTracksSection({ active }: { active: Record<string, string> 
       ],
       orderHref: '/order?track=a',
       detailsHref: '/services/thesis-to-journal',
-      cta: 'Prepare Your Submission',
+      cta: 'Explore Journals & R&R',
       featured: true,
     },
     {
@@ -184,7 +184,7 @@ function ThreeOutcomeTracksSection({ active }: { active: Record<string, string> 
       ],
       orderHref: '/order?track=b',
       detailsHref: '/services/monograph-architecture',
-      cta: 'Plan Your Book Project',
+      cta: 'Explore Books & Handbooks',
       featured: false,
     },
     {
@@ -200,7 +200,7 @@ function ThreeOutcomeTracksSection({ active }: { active: Record<string, string> 
       ],
       orderHref: '/order?type=grant',
       detailsHref: '/services/grant-fellowship-production',
-      cta: 'Plan Your Grant Packet',
+      cta: 'Explore Grants & Fellowships',
       featured: false,
     },
   ]
@@ -257,18 +257,6 @@ function ThreeOutcomeTracksSection({ active }: { active: Record<string, string> 
               >
                 <Box style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
                   <Box>
-                    <Text
-                      size="xs"
-                      fw={700}
-                      c={active.accent}
-                      mb={rem(8)}
-                      style={{
-                        letterSpacing: '0.14em',
-                        fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-                      }}
-                    >
-                      {track.eyebrow}
-                    </Text>
                     <Title
                       order={3}
                       style={{
@@ -287,7 +275,7 @@ function ThreeOutcomeTracksSection({ active }: { active: Record<string, string> 
 
                     <Divider color={`${active.primary}10`} my={rem(20)} />
 
-                    <Stack gap={rem(10)} mb={rem(24)}>
+                    <Stack gap={rem(10)} mb={rem(28)}>
                       {track.features.map((feat, idx) => (
                         <Group key={idx} gap="xs" align="flex-start" wrap="nowrap">
                           <IconCheck size={15} color={active.accent} style={{ flexShrink: 0, marginTop: rem(3) }} />
@@ -299,8 +287,8 @@ function ThreeOutcomeTracksSection({ active }: { active: Record<string, string> 
                     </Stack>
                   </Box>
 
-                  <Stack gap="xs" mt="auto">
-                    <Link href={track.orderHref} style={{ textDecoration: 'none' }}>
+                  <Box mt="auto">
+                    <Link href={track.detailsHref} style={{ textDecoration: 'none', display: 'block' }}>
                       <Button
                         fullWidth
                         size="md"
@@ -330,18 +318,7 @@ function ThreeOutcomeTracksSection({ active }: { active: Record<string, string> 
                         {track.cta}
                       </Button>
                     </Link>
-                    <Link href={track.detailsHref} style={{ textDecoration: 'none', textAlign: 'center' }}>
-                      <Text
-                        size="xs"
-                        fw={600}
-                        c="dimmed"
-                        mt={rem(4)}
-                        style={{ fontFamily: 'var(--font-heading-sans), var(--font-sans)' }}
-                      >
-                        Explore full scope &rarr;
-                      </Text>
-                    </Link>
-                  </Stack>
+                  </Box>
                 </Box>
               </EditorialCard>
             ))}
@@ -649,13 +626,103 @@ function AcademicStandardsBar({ active }: { active: Record<string, string> }) {
 
 function ManuscriptSituationSection({ active }: { active: Record<string, string> }) {
   const [selectedId, setSelectedId] = useState(homeNeeds[0].id)
+  const [mobileOpenId, setMobileOpenId] = useState<string | null>(homeNeeds[0].id)
   const [animateKey, setAnimateKey] = useState(0)
   const selectedNeed = homeNeeds.find((n) => n.id === selectedId) ?? homeNeeds[0]
 
   const handleSelect = useCallback((id: string) => {
     setSelectedId(id)
+    setMobileOpenId((prev) => (prev === id ? null : id))
     setAnimateKey((prev) => prev + 1)
   }, [])
+
+  const renderMatchedCards = (need: (typeof homeNeeds)[number], compact = false) => (
+    <Stack gap={rem(compact ? 14 : 18)}>
+      {need.serviceIds.map((sid) => {
+        const svc = homeServices[sid]
+        if (!svc) return null
+        const isRecommended = sid === need.recommended
+        return (
+          <Box
+            key={sid}
+            p={compact ? rem(18) : { base: rem(24), md: rem(32) }}
+            bg={active.background}
+            style={{
+              border: `1px solid ${isRecommended ? active.accent : `${active.primary}18`}`,
+              boxShadow: isRecommended ? `0 8px 32px ${active.accent}14` : 'none',
+            }}
+          >
+            <Stack gap={compact ? 'sm' : 'md'}>
+              <Group justify="space-between" align="flex-start" wrap="wrap" gap="xs">
+                <Title
+                  order={3}
+                  style={{
+                    fontSize: compact ? rem(18) : 'clamp(1.25rem, 2vw, 1.45rem)',
+                    fontFamily: 'var(--font-serif)',
+                    fontWeight: 700,
+                    color: active.primary,
+                    flex: '1 1 200px',
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {svc.title}
+                </Title>
+                <Text
+                  size="xs"
+                  fw={700}
+                  c={active.accent}
+                  style={{
+                    border: `1px solid ${active.accent}`,
+                    padding: `${rem(3)} ${rem(8)}`,
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
+                    fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+                  }}
+                >
+                  {svc.badge}
+                </Text>
+              </Group>
+              <Text size="sm" c="dimmed" lh={1.7}>
+                {svc.desc}
+              </Text>
+              <Group gap="md" mt={rem(4)} align="center" wrap="wrap">
+                <Link href={svc.link} style={{ textDecoration: 'none', display: 'inline-block' }}>
+                  <Button
+                    variant="filled"
+                    radius={0}
+                    size="sm"
+                    style={{
+                      backgroundColor: isRecommended ? active.accent : active.primary,
+                      color: '#ffffff',
+                      fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+                      fontWeight: 700,
+                      letterSpacing: '0.04em',
+                      height: rem(42),
+                      paddingLeft: rem(20),
+                      paddingRight: rem(20),
+                    }}
+                    rightSection={<IconArrowRight size={16} />}
+                  >
+                    {svc.cta}
+                  </Button>
+                </Link>
+                <Link href={svc.detailsLink} style={{ textDecoration: 'none' }}>
+                  <Text
+                    size="xs"
+                    fw={600}
+                    c={active.primary}
+                    style={{ fontFamily: 'var(--font-heading-sans), var(--font-sans)' }}
+                  >
+                    See details &rarr;
+                  </Text>
+                </Link>
+              </Group>
+            </Stack>
+          </Box>
+        )
+      })}
+    </Stack>
+  )
 
   return (
     <Box
@@ -711,152 +778,91 @@ function ManuscriptSituationSection({ active }: { active: Record<string, string>
             }}
             className="home-need-grid"
           >
-            {/* Left Column: 6 Crisp Situations */}
+            {/* Left Column (Desktop List) / Inline Accordion (Mobile) */}
             <Box style={{ border: `1px solid ${active.primary}14`, backgroundColor: active.background }}>
               {homeNeeds.map((need, i) => {
                 const isActive = need.id === selectedId
+                const isMobileOpen = need.id === mobileOpenId
                 return (
-                  <UnstyledButton
+                  <Box
                     key={need.id}
-                    onClick={() => handleSelect(need.id)}
-                    style={{ width: '100%', display: 'block' }}
+                    style={{
+                      borderBottom: i < homeNeeds.length - 1 ? `1px solid ${active.primary}10` : undefined,
+                    }}
                   >
-                    <Box
-                      px={{ base: rem(16), md: rem(24) }}
-                      py={{ base: rem(14), md: rem(18) }}
-                      style={{
-                        borderBottom: i < homeNeeds.length - 1 ? `1px solid ${active.primary}10` : undefined,
-                        backgroundColor: isActive ? active.surface : 'transparent',
-                        borderLeft: isActive ? `3px solid ${active.accent}` : '3px solid transparent',
-                        transition: 'all 0.2s ease',
-                        cursor: 'pointer',
-                      }}
+                    <UnstyledButton
+                      onClick={() => handleSelect(need.id)}
+                      aria-expanded={isMobileOpen}
+                      style={{ width: '100%', display: 'block' }}
                     >
-                      <Group justify="space-between" align="center" wrap="nowrap" gap="sm">
-                        <Stack gap={rem(2)}>
-                          <Text
-                            fw={isActive ? 700 : 500}
-                            size="sm"
-                            lh={1.4}
+                      <Box
+                        px={{ base: rem(16), md: rem(24) }}
+                        py={{ base: rem(14), md: rem(18) }}
+                        className={`need-row-trigger ${isActive ? 'is-desktop-active' : ''} ${isMobileOpen ? 'is-mobile-open' : ''}`}
+                        style={{
+                          transition: 'all 0.2s ease',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <Group justify="space-between" align="center" wrap="nowrap" gap="sm">
+                          <Stack gap={rem(2)}>
+                            <Text
+                              fw={isActive ? 700 : 500}
+                              size="sm"
+                              lh={1.4}
+                              style={{
+                                color: isActive ? active.primary : `${active.primary}cc`,
+                                fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+                              }}
+                            >
+                              {need.label}
+                            </Text>
+                            <Text size="xs" c="dimmed" lh={1.4}>
+                              {need.subLabel}
+                            </Text>
+                          </Stack>
+                          <IconChevronRight
+                            size={16}
+                            className={`need-row-chevron ${isActive ? 'is-desktop-active' : ''} ${isMobileOpen ? 'is-mobile-open' : ''}`}
                             style={{
-                              color: isActive ? active.primary : `${active.primary}cc`,
-                              fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+                              flexShrink: 0,
+                              transition: 'color 0.15s ease, transform 0.2s ease',
                             }}
-                          >
-                            {need.label}
-                          </Text>
-                          <Text size="xs" c="dimmed" lh={1.4}>
-                            {need.subLabel}
-                          </Text>
-                        </Stack>
-                        <IconChevronRight
-                          size={16}
-                          color={isActive ? active.accent : `${active.primary}40`}
-                          style={{
-                            flexShrink: 0,
-                            transition: 'color 0.15s ease, transform 0.15s ease',
-                            transform: isActive ? 'translateX(2px)' : 'none',
-                          }}
-                        />
-                      </Group>
-                    </Box>
-                  </UnstyledButton>
+                          />
+                        </Group>
+                      </Box>
+                    </UnstyledButton>
+
+                    {/* Mobile-only inline accordion drawer */}
+                    {isMobileOpen && (
+                      <Box
+                        className="home-need-mobile-panel"
+                        px={rem(14)}
+                        pb={rem(16)}
+                        pt={rem(6)}
+                        bg={active.surface}
+                        style={{
+                          borderLeft: `3px solid ${active.accent}`,
+                          animation: 'fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
+                        }}
+                      >
+                        {renderMatchedCards(need, true)}
+                      </Box>
+                    )}
+                  </Box>
                 )
               })}
             </Box>
 
-            {/* Right Column: Matched Track Card(s) */}
+            {/* Right Column: Matched Track Card(s) — Desktop Only */}
             <Box
               key={animateKey}
+              className="home-need-desktop-panel"
               style={{
                 animation: 'fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
             >
-              <Stack gap={rem(18)}>
-                {selectedNeed.serviceIds.map((sid) => {
-                  const svc = homeServices[sid]
-                  if (!svc) return null
-                  const isRecommended = sid === selectedNeed.recommended
-                  return (
-                    <Box
-                      key={sid}
-                      p={{ base: rem(24), md: rem(32) }}
-                      bg={active.background}
-                      style={{
-                        border: `1px solid ${isRecommended ? active.accent : `${active.primary}18`}`,
-                        boxShadow: isRecommended ? `0 8px 32px ${active.accent}14` : 'none',
-                      }}
-                    >
-                      <Stack gap="md">
-                        <Group justify="space-between" align="flex-start">
-                          <Title
-                            order={3}
-                            style={{
-                              fontSize: 'clamp(1.25rem, 2vw, 1.45rem)',
-                              fontFamily: 'var(--font-serif)',
-                              fontWeight: 700,
-                              color: active.primary,
-                              flex: 1,
-                            }}
-                          >
-                            {svc.title}
-                          </Title>
-                          <Text
-                            size="xs"
-                            fw={700}
-                            c={active.accent}
-                            style={{
-                              border: `1px solid ${active.accent}`,
-                              padding: `${rem(3)} ${rem(8)}`,
-                              whiteSpace: 'nowrap',
-                              flexShrink: 0,
-                              marginLeft: rem(12),
-                              fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-                            }}
-                          >
-                            {svc.badge}
-                          </Text>
-                        </Group>
-                        <Text size="sm" c="dimmed" lh={1.7}>
-                          {svc.desc}
-                        </Text>
-                        <Group gap="md" mt={rem(8)} align="center">
-                          <Link href={svc.link} style={{ textDecoration: 'none', display: 'inline-block' }}>
-                            <Button
-                              variant="filled"
-                              radius={0}
-                              size="sm"
-                              style={{
-                                backgroundColor: isRecommended ? active.accent : active.primary,
-                                color: '#ffffff',
-                                fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-                                fontWeight: 700,
-                                letterSpacing: '0.04em',
-                                height: rem(42),
-                                paddingLeft: rem(20),
-                                paddingRight: rem(20),
-                              }}
-                              rightSection={<IconArrowRight size={16} />}
-                            >
-                              {svc.cta}
-                            </Button>
-                          </Link>
-                          <Link href={svc.detailsLink} style={{ textDecoration: 'none' }}>
-                            <Text
-                              size="xs"
-                              fw={600}
-                              c={active.primary}
-                              style={{ fontFamily: 'var(--font-heading-sans), var(--font-sans)' }}
-                            >
-                              See details &rarr;
-                            </Text>
-                          </Link>
-                        </Group>
-                      </Stack>
-                    </Box>
-                  )
-                })}
-              </Stack>
+              {renderMatchedCards(selectedNeed, false)}
             </Box>
           </Box>
         </Stack>
@@ -866,17 +872,60 @@ function ManuscriptSituationSection({ active }: { active: Record<string, string>
         @keyframes fadeSlideIn {
           from {
             opacity: 0;
-            transform: translateY(12px);
+            transform: translateY(10px);
           }
           to {
             opacity: 1;
             transform: translateY(0);
           }
         }
+        .home-need-mobile-panel {
+          display: none;
+        }
+        .home-need-desktop-panel {
+          display: block;
+        }
+        .need-row-trigger {
+          background-color: transparent;
+          border-left: 3px solid transparent;
+        }
+        .need-row-trigger.is-desktop-active {
+          background-color: ${active.surface};
+          border-left: 3px solid ${active.accent};
+        }
+        .need-row-chevron {
+          color: ${active.primary}40;
+        }
+        .need-row-chevron.is-desktop-active {
+          color: ${active.accent};
+          transform: translateX(2px);
+        }
         @media (max-width: 820px) {
           .home-need-grid {
             grid-template-columns: 1fr !important;
-            gap: ${rem(16)} !important;
+            gap: 0 !important;
+          }
+          .home-need-desktop-panel {
+            display: none !important;
+          }
+          .home-need-mobile-panel {
+            display: block !important;
+          }
+          .need-row-trigger.is-desktop-active:not(.is-mobile-open) {
+            background-color: transparent;
+            border-left-color: transparent;
+          }
+          .need-row-trigger.is-mobile-open {
+            background-color: ${active.surface};
+            border-left: 3px solid ${active.accent};
+          }
+          .need-row-chevron.is-desktop-active:not(.is-mobile-open) {
+            color: ${active.primary}40;
+            transform: none;
+          }
+          .need-row-chevron.is-mobile-open {
+            color: ${active.accent};
+            transform: rotate(90deg);
           }
         }
       `}</style>
@@ -956,12 +1005,13 @@ function EditorialStandardsSection({ active }: { active: Record<string, string> 
                 You shouldn&rsquo;t have to hand years of research to an anonymous proofreading queue. ScholarCrafted is a focused editorial and production studio built to lift the structural and formatting weight off your desk so you can publish with confidence.
               </Text>
 
-              <Group gap="md">
+              <Group gap="sm" wrap="wrap" className="standards-cta-group">
                 <a
                   href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ textDecoration: 'none' }}
+                  className="standards-cta-link"
                 >
                   <Button
                     size="md"
@@ -973,29 +1023,45 @@ function EditorialStandardsSection({ active }: { active: Record<string, string> 
                       border: 'none',
                       fontWeight: 600,
                       fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-                      paddingLeft: rem(26),
-                      paddingRight: rem(26),
+                      letterSpacing: '0.03em',
+                      paddingLeft: rem(24),
+                      paddingRight: rem(24),
                       height: rem(48),
                     }}
                   >
-                    Schedule an Intro Session
+                    Book a 30-Min Intro
                   </Button>
                 </a>
-                <Link href="/publication-ethics" style={{ textDecoration: 'none' }}>
-                  <Text
-                    size="xs"
-                    fw={700}
-                    c={active.primary}
+                <Link href="/publication-ethics" style={{ textDecoration: 'none' }} className="standards-cta-link">
+                  <Button
+                    size="md"
+                    radius={0}
+                    variant="outline"
+                    leftSection={<IconShieldCheck size={16} />}
                     style={{
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
+                      borderColor: active.primary,
+                      color: active.primary,
+                      backgroundColor: 'transparent',
+                      fontWeight: 600,
                       fontFamily: 'var(--font-heading-sans), var(--font-sans)',
+                      letterSpacing: '0.03em',
+                      paddingLeft: rem(22),
+                      paddingRight: rem(22),
+                      height: rem(48),
                     }}
                   >
-                    Read our Ethics Policy &rarr;
-                  </Text>
+                    Ethics &amp; NDA Standards
+                  </Button>
                 </Link>
               </Group>
+              <style>{`
+                @media (max-width: 520px) {
+                  .standards-cta-link,
+                  .standards-cta-link > button {
+                    width: 100% !important;
+                  }
+                }
+              `}</style>
             </Stack>
           </SimpleGrid>
 
