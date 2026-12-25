@@ -21,7 +21,6 @@ import {
   Accordion,
   Badge,
   Anchor,
-  Checkbox,
   FileInput,
 } from '@mantine/core'
 import { useSearchParams } from 'next/navigation'
@@ -177,7 +176,6 @@ function OrderPageContent() {
   const [deadline, setDeadline] = useState('')
   const [instructions, setInstructions] = useState('')
   const [file, setFile] = useState<File | null>(null)
-  const [wantCall, setWantCall] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -218,7 +216,7 @@ function OrderPageContent() {
       formData.append('service', selectedProjectType)
       if (wordCount) formData.append('wordCount', String(wordCount))
       if (deadline) formData.append('deadline', deadline)
-      formData.append('instructions', `${isMicahReferral ? '[REFERRED BY DR. MICAH DOBSON] ' : ''}${instructions}${wantCall ? ' [REQUESTED INTRO CALL]' : ''}`)
+      formData.append('instructions', `${isMicahReferral ? '[REFERRED BY DR. MICAH DOBSON] ' : ''}${instructions}`)
       formData.append('intent', 'quote')
       if (file) {
         formData.append('file', file)
@@ -530,28 +528,6 @@ function OrderPageContent() {
                         size="sm"
                       />
 
-                      {/* Optional Call Checkbox */}
-                      <Checkbox
-                        label="I would also like to schedule an introductory 30-minute scoping call"
-                        checked={wantCall}
-                        onChange={(e) => setWantCall(e.currentTarget.checked)}
-                        color={active.accent}
-                        iconColor="#ffffff"
-                        radius={0}
-                        size="sm"
-                        styles={{
-                          input: {
-                            borderColor: `${active.primary}45`,
-                            cursor: 'pointer',
-                          },
-                          label: {
-                            fontSize: rem(13),
-                            color: active.primary,
-                            cursor: 'pointer',
-                          },
-                        }}
-                      />
-
                       {submitError && (
                         <Text size="sm" c="red" fw={500}>
                           {submitError}
@@ -587,30 +563,29 @@ function OrderPageContent() {
                 )}
               </Box>
 
-            {/* Supporting Overview Cards below the centered form */}
-            <SimpleGrid cols={{ base: 1, md: 2 }} spacing={rem(24)} style={{ alignItems: 'stretch' }}>
+            {/* Supporting Overview Cards stacked cleanly top-to-bottom below the form */}
+            <Stack gap={rem(24)}>
               <EditorialCard
-                p={{ base: rem(22), md: rem(28) }}
+                p={{ base: rem(24), md: rem(36) }}
                 bg={active.surface}
                 interactive={false}
-                style={{ height: '100%' }}
               >
                 <Title
                   order={3}
                   style={{
                     fontFamily: 'var(--font-serif)',
-                    fontSize: rem(21),
+                    fontSize: rem(22),
                     color: active.primary,
                     fontWeight: 600,
                     lineHeight: 1.25,
                   }}
                 >
-                  What Every Full Project Scope Includes:
+                  What Every Full Project Scope Includes
                 </Title>
 
-                <Divider color={`${active.primary}10`} my={rem(16)} />
+                <Divider color={`${active.primary}10`} my={rem(18)} />
 
-                <Stack gap={rem(14)}>
+                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing={rem(20)}>
                   {[
                     {
                       title: '24-Hour Custom Milestone Proposal',
@@ -630,36 +605,35 @@ function OrderPageContent() {
                     },
                   ].map((item, i) => (
                     <Group key={i} gap="sm" align="flex-start" wrap="nowrap">
-                      <IconCheck size={16} color={active.accent} style={{ flexShrink: 0, marginTop: rem(2) }} />
+                      <IconCheck size={16} color={active.accent} style={{ flexShrink: 0, marginTop: rem(3) }} />
                       <Box>
-                        <Text size="xs" fw={700} c={active.primary} lh={1.35}>
+                        <Text size="sm" fw={700} c={active.primary} lh={1.35}>
                           {item.title}
                         </Text>
-                        <Text size="xs" c="dimmed" lh={1.45} mt={rem(2)}>
+                        <Text size="xs" c="dimmed" lh={1.55} mt={rem(4)}>
                           {item.desc}
                         </Text>
                       </Box>
                     </Group>
                   ))}
-                </Stack>
+                </SimpleGrid>
               </EditorialCard>
 
-              {/* Faculty Scoping Call Card */}
+              {/* Faculty Intro Session Card */}
               <EditorialCard
-                p={{ base: rem(22), md: rem(28) }}
+                p={{ base: rem(24), md: rem(36) }}
                 bg={active.surface}
-                style={{ height: '100%' }}
               >
-                <Stack gap="sm" style={{ height: '100%', justifyContent: 'space-between' }}>
-                  <Stack gap="xs">
+                <Group justify="space-between" align="center" gap="xl" wrap="wrap">
+                  <Stack gap="xs" style={{ maxWidth: '58ch' }}>
                     <Group gap="xs">
                       <IconMessages size={18} color={active.accent} />
                       <Text size="xs" fw={700} c={active.primary} style={{ letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                         Prefer to Discuss First?
                       </Text>
                     </Group>
-                    <Title order={4} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(20), color: active.primary, fontWeight: 600 }}>
-                      Book a 15-Minute Scoping Consultation
+                    <Title order={4} style={{ fontFamily: 'var(--font-serif)', fontSize: rem(22), color: active.primary, fontWeight: 600 }}>
+                      Schedule a 30-Minute Intro Session
                     </Title>
                     <Text size="sm" c="dimmed" lh={1.65}>
                       Discuss your manuscript timeline, target press, or multi-contributor workflow before requesting a formal project proposal.
@@ -669,29 +643,34 @@ function OrderPageContent() {
                     href="https://calendly.com/misedajoseph-30-minutes-call/discovery-session"
                     target="_blank"
                     rel="noopener noreferrer"
-                    c={active.accent}
-                    size="sm"
-                    fw={700}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: rem(6),
-                      textDecoration: 'none',
-                      marginTop: rem(8),
-                    }}
+                    style={{ textDecoration: 'none' }}
                   >
-                    Book 15-Min Scoping Call &rarr;
+                    <Button
+                      size="md"
+                      radius={0}
+                      rightSection={<IconArrowRight size={16} />}
+                      style={{
+                        backgroundColor: active.accent,
+                        color: '#ffffff',
+                        fontWeight: 700,
+                        height: rem(46),
+                        paddingLeft: rem(24),
+                        paddingRight: rem(24),
+                      }}
+                    >
+                      Book 30-Min Intro Session
+                    </Button>
                   </Anchor>
-                </Stack>
+                </Group>
               </EditorialCard>
-            </SimpleGrid>
+            </Stack>
           </Stack>
         </Container>
       </Box>
 
       {/* ── Quality Commitments & Ethical Standards ── */}
       <Box component="section" py={SECTION_SPACING} bg={active.surface} style={{ borderTop: `1px solid ${active.primary}12` }}>
-        <Container size={1240} px={{ base: 'md', sm: 'xl' }}>
+        <Container size={1340} px={{ base: 'md', sm: 'xl' }}>
           <Stack gap={rem(36)}>
             <Box style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
               <Text size="xs" fw={700} c={active.accent} style={{ letterSpacing: '0.16em', textTransform: 'uppercase' }}>
@@ -702,7 +681,7 @@ function OrderPageContent() {
               </Title>
             </Box>
 
-            <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing={rem(20)}>
+            <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing={rem(24)}>
               {[
                 {
                   icon: <IconCertificate size={24} color={active.accent} />,

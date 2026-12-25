@@ -101,7 +101,7 @@ export default function ScholarCraftedLayout({ children }: { children: React.Rea
            -moz-osx-font-smoothing: grayscale;
            color: #1a1a1a;
         }
-        .scholarcrafted-root input,
+        .scholarcrafted-root input:not([type="checkbox"]):not([type="radio"]),
         .scholarcrafted-root textarea,
         .scholarcrafted-root select {
            color: #1a1a1a !important;
