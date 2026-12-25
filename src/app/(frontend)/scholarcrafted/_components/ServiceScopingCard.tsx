@@ -13,11 +13,8 @@ import {
   useMantineTheme,
 } from '@mantine/core'
 import Link from 'next/link'
-import { IconCheck, IconArrowRight, IconCalendarEvent } from '@tabler/icons-react'
+import { IconCheck, IconArrowRight } from '@tabler/icons-react'
 import { SECTION_SPACING } from '@/layout'
-
-export const CALENDLY_URL =
-  'https://calendly.com/misedajoseph-30-minutes-call/discovery-session'
 
 interface ServiceScopingCardProps {
   eyebrow?: string
@@ -217,8 +214,8 @@ export function ServiceScopingCard({
                 {ctaDescription}
               </p>
 
-              <Stack gap="sm" mt={rem(6)}>
-                <Link href={primaryCtaHref} style={{ textDecoration: 'none', width: '100%' }}>
+              <Box mt={rem(6)}>
+                <Link href={primaryCtaHref} style={{ textDecoration: 'none', display: 'block', width: '100%' }}>
                   <Button
                     fullWidth
                     size="md"
@@ -236,32 +233,7 @@ export function ServiceScopingCard({
                     {primaryCtaLabel}
                   </Button>
                 </Link>
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: 'none', width: '100%' }}
-                >
-                  <Button
-                    fullWidth
-                    size="md"
-                    radius={0}
-                    variant="outline"
-                    leftSection={<IconCalendarEvent size={16} />}
-                    style={{
-                      borderColor: 'rgba(255,255,255,0.44)',
-                      color: '#ffffff',
-                      backgroundColor: 'rgba(255,255,255,0.08)',
-                      fontWeight: 600,
-                      height: rem(48),
-                      fontFamily: 'var(--font-heading-sans), var(--font-sans)',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    Schedule Intro Session
-                  </Button>
-                </a>
-              </Stack>
+              </Box>
             </Stack>
           </Box>
         </Box>
